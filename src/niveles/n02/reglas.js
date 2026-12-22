@@ -1,13 +1,54 @@
-// 02 N.D.S.: dos pantallas. A = Seh pega arriba. B = Briz salta abajo. Moverse junta hojas en las dos.
+// 02 N.D.S.: minijuegos cortitos en la consolita, uno atras de otro, cada uno sacado de la letra. El primer compas de cada uno es para leer; despues se juega al pulso.
 import { Compas } from '../../nucleo/compas.js'; import { patron, clamp, azar } from '../../nucleo/juego.js';
-export const SEC = [{ c: 0, nombre: "FALTAN 20 PA' LAS 4" }, { c: 11, nombre: 'PANTALLA DE ABAJO' }, { c: 21, nombre: 'LAS DOS A LA VEZ' }, { c: 35, nombre: 'BUSCANDO LA LLAVE' }, { c: 51, nombre: 'NÚMEROS DE SUERTE' }];
-const P = [[2, 6, 'A---|--A-'], [6, 11, 'A-A-|A-AA'], [11, 15, 'B---|--B-'], [15, 21, 'B-B-|B-BB'], [21, 27, 'A-B-|AAB-'], [27, 35, 'A-B-|A-BB|AAB-|B-A-'], [35, 43, 'ABA-|B-AB|A-B-|BBA-'], [43, 51, 'AAB-|A-B-A-B-|BBA-|X---'], [51, 59, 'ABAB|A-B-|X-A-|AABB'], [59, 66, 'A-BAA-B-|ABAB|X-X-|ABAB']];
+export const SEC = [{ c: 0, nombre: "FALTAN 20 PA' LAS 4" }, { c: 18, nombre: 'RIEGO LAS PLANTAS' }, { c: 34, nombre: 'BUSCANDO LA LLAVE' }, { c: 46, nombre: 'NO TE OLVIDES DE SER ÁGIL' }, { c: 60, nombre: 'NÚMEROS DE SUERTE' }];
+/** columnas donde caen las bolillas y donde estan las macetas */
+export const COL = [-3.9, -1.3, 1.3, 3.9], MAC = [-3.4, 0, 3.4], ATAJA = 1.05, RIEGA = 1.35;
+/** que se hace en cada juego: titulo grande y ayuda */
+export const JUEGOS = {
+  ambas: ['¡LAS DOS!', (n) => `Arriba ${n.A}: a la rata. Abajo ${n.B}: saltar`],
+  numeros: ['¡EL DE LA SUERTE!', () => 'Movete y atajá solo el número del cartel'],
+  reja: ['¡CERRÁ LA REJA!', (n) => `Reja de arriba: ${n.A}. Reja de abajo: ${n.B}`],
+  regar: ['¡REGÁ!', (n) => `Andá a la maceta. Gota: ${n.A}. Bicho: ${n.B}`],
+  mecha: ['¡PRENDELO!', (n) => `Chispa: ${n.A}. Prender: ${n.A} + ${n.B}. Soplar: ${n.B}`],
+  sueno: ['¡NO TE DUERMAS!', (n) => `Al que cierra los ojos: arriba ${n.A}, abajo ${n.B}`],
+  llave: ['¡EMBOCÁ LA LLAVE!', (n) => `${n.A} o ${n.B} cuando el candado queda abajo`],
+  mar: ['¡TIRALA AL MAR!', (n) => `Lo verde, al mar: ${n.A}. Lo demás te lo quedás: ${n.B}`],
+};
+/** [compas, juego, compases, patron desde el segundo compas o {n: numero, dif}] ; X = los dos botones, x = cualquiera */
+export const PLAN = [
+  [2, 'ambas', 4, 'A---B---|A---B---|A-B-X---'], [6, 'numeros', 4, { n: '20' }], [10, 'reja', 4, 'A---B---|A-A-B---|B-A-B---'], [14, 'numeros', 4, { n: '4', dif: 1 }],
+  [18, 'regar', 4, 'A---A---|A---B---|A---B---'], [22, 'mecha', 4, 'A-A-X---|A-A-X-B-|A-A-X---'], [26, 'sueno', 4, 'A---B---|A-B-A-B-|A-B-A---'], [30, 'reja', 4, 'A-B-A-A-|B-A-B-B-|A-B-X---'],
+  [34, 'llave', 4, 'x---x---|x---x-x-|x-x-x---'], [38, 'mar', 4, 'A---B---|A-A-B-A-|B-A-A---'], [42, 'sueno', 4, 'A-B-A-B-|A-A-B-B-|A-B-X---'],
+  [46, 'ambas', 4, 'A-B-A-B-|AB--X-A-|B-A-X---'], [50, 'regar', 4, 'A---B---|A-B-A---|B-A-B---'], [54, 'mecha', 4, 'AAX-B---|AAX-AAX-|A-A-X---'], [58, 'mar', 2, 'A-B-A---'],
+  [60, 'numeros', 6, { n: '420', dif: 2 }],
+].map(([c, id, n, d]) => ({ c, id, n, d, hasta: c + n }));
+const FALSOS = ['7', '13', '48', '22'];
 export class Nds extends Compas {
-  partitura() { return [...patron(P).map(({ k, x }) => ({ k, b: x == 'X' ? 'AB' : x, antes: 4, lado: azar(k * 1.7) < .5 ? -1 : 1, f: azar(k) })), ...patron([[4, 65, '---o|o---|--o-']]).map(({ k }) => ({ k, hoja: 1, x: azar(k * 2.3) * 9 - 4.5, abajo: azar(k) < .5, antes: 4 }))]; }
-  armar() { this.j = { x: 0, v: 0, mira: 1 }; this.saltoT = this.golpeT = -9; }
-  mover(dt, mov) { const j = this.j; j.v += (mov.x * 5.5 - j.v) * (1 - Math.exp(-dt * 16)); j.x = clamp(j.x + j.v * dt, -4.6, 4.6); if (Math.abs(j.v) > .4) j.mira = Math.sign(j.v); }
-  seguir(a) { if (a.hoja && !a.listo && Math.abs(this.t - a.t) < .3 && Math.abs(a.x - this.j.x) < .9) { a.listo = 1; a.fuera = 1; this.puntos += 150; this.humo = Math.min(100, this.humo + 3); this.emitir('hoja', { x: a.x, abajo: a.abajo }); } }
-  libre(b) { if (b == 'A') this.golpeT = this.t; else this.saltoT = this.t; } alAcertar(a) { if (a.b != 'B') { this.golpeT = this.t; this.j.mira = a.lado; } if (a.b != 'A') this.saltoT = this.t; } alSuper() { for (const a of this.act) if (a.b && !a.listo) this.acertar(a, 'perfecto'); }
+  partitura() {
+    return PLAN.flatMap((g) => {
+      const c1 = g.c + 1, fin = g.hasta; let col = 0, kA = -9;
+      if (g.id == 'numeros') { const r = []; for (let k = c1 * 4, ant = 1; k <= fin * 4 - 2; k += 2) { const op = [0, 1, 2, 3].filter((i) => i != ant && Math.abs(i - ant) <= 2), i = op[Math.floor(azar(k * 1.3) * op.length)], ot = [0, 1, 2, 3].filter((q) => q != i), f = (q, s) => ({ k: q, bola: 1, antes: 4, muereEn: 1, n: FALSOS[Math.floor(azar(q * 2.7 + s) * 4)], x: COL[s] }); r.push({ k, bola: 1, buena: 1, n: g.d.n, x: COL[i], antes: 4 }, f(k, ot[Math.floor(azar(k) * 3)])); if (g.d.dif == 2 && k + 1 < fin * 4 - 2) r.push(f(k + 1, i)); if (g.d.dif) { const o2 = ot[Math.floor(azar(k + .5) * 3)]; if (COL[o2] != r.find((q) => q.k == k && !q.buena).x) r.push(f(k, o2)); } ant = i; } return r.map((a) => ({ ...a, g })); }
+      return patron([[c1, fin, g.d]]).map(({ k, x }, i) => { const a = { k, b: x == 'X' ? 'AB' : x, antes: 4, i, g }; if (g.id == 'regar') { if (k - kA > 1.5) col = kA < 0 ? 2 : (col + 1 + Math.floor(azar(k * 1.9) * 2)) % 3; kA = k; a.x = MAC[col]; } return a; });
+    });
+  }
+  armar() { this.j = { x: 0, v: 0, mira: 1 }; this.jg = null; this.ultA = this.ultB_ = -9; }
+  /** solo se camina donde caminar sirve */
+  get camina() { return this.jg?.id == 'numeros' || this.jg?.id == 'regar'; }
+  mover(dt, mov) {
+    const c = this.g.k(this.t) / 4, g = PLAN.findLast((q) => c >= q.c && c < q.hasta) ?? null, j = this.j;
+    if (g != this.jg) { if (this.jg && this.fallas == 0) { this.puntos += 500; this.humo = Math.min(100, this.humo + 6); this.emitir('limpio'); } this.jg = g; this.fallas = 0; j.x = j.v = 0; if (g) this.emitir('minijuego', { g }); }
+    j.v += ((this.camina ? mov.x * 6 : 0) - j.v) * (1 - Math.exp(-dt * 16)); j.x = clamp(j.x + j.v * dt, -4.9, 4.9); if (Math.abs(j.v) > .4) j.mira = Math.sign(j.v);
+  }
+  puede(a) { return a.g.id != 'regar' || Math.abs(this.j.x - a.x) < RIEGA; }
+  seguir(a) {
+    if (!a.bola || a.ya || this.t < a.t) return; a.ya = 1; const d = Math.abs(a.x - this.j.x), toca = d < ATAJA;
+    if (a.buena && toca) { a.listo = d < .55 ? 'perfecto' : 'bien'; a.th = this.t; this.acierto(a.listo, 1.5); this.emitir('ataja', { a, q: a.listo }); }
+    else if (a.buena || toca) this.fallar(a);
+  }
+  costo(a) { return a.bola ? a.buena ? 13 : 9 : 11; }
+  alFallar() { this.fallas++; }
+  libre(b) { this[b == 'A' ? 'ultA' : 'ultB_'] = this.t; } alAcertar(a) { if (a.b != 'B') this.ultA = this.t; if (a.b != 'A') this.ultB_ = this.t; }
+  alSuper() { for (const a of this.act) if (a.b && !a.listo) this.acertar(a, 'perfecto'); }
 }
 export const crear = (g, o) => new Nds(g, SEC, o);
-export const ayuda = (s, n) => s.t < s.tc(5) ? `Arriba: ${n.A} cuando la rata llega al aro` : s.t > s.tc(10) && s.t < s.tc(14) ? `Abajo: ${n.B} para saltar` : s.t > s.tc(20) && s.t < s.tc(23) ? '¡Ahora las dos a la vez!' : s.t > s.tc(45.5) && s.t < s.tc(46.6) ? `Fila doble: ${n.A} + ${n.B}` : '';
+export const ayuda = (s, n) => s.jg && s.g.k(s.t) < s.jg.c * 4 + 6 ? JUEGOS[s.jg.id][1](n) : '';

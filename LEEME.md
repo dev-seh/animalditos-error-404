@@ -46,6 +46,7 @@ En 09, 10 y 14 no hay pelea: cambia quién va adelante. En 02, 04, 07, 11, 13, 1
 | Ataques de Seh y Briz en las peleas | `src/nucleo/pelea.js` |
 | Orden, títulos y sonidos de los niveles | `src/niveles/indice.js` |
 | Reglas y dificultad de un nivel | `src/niveles/nXX/reglas.js` (`SEC` son las partes, y cada una es un punto de retorno) |
+| Minijuegos del 02: orden, compases y patrones | `src/niveles/n02/reglas.js` (`PLAN` y `JUEGOS`) |
 | Dibujo de un nivel | `src/niveles/nXX/vista.js` |
 | Personajes, objetos, fondos | `src/motor/elenco.js`, `utileria.js`, `fondos.js` |
 | Tempo y arranque de cada tema | `data/niveles/grillas.json` |
