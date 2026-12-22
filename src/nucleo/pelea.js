@@ -1,4 +1,4 @@
-// Seh: pinas rapidas a uno solo y bola que va lejos. Briz: patada lenta y larga que barre a varios, y nube que queda en el lugar.
+// Todo se pelea con humo. Seh: bolitas rapidas a uno solo y bola grande que va lejos. Briz: bocanada lenta y larga que barre a varios, y nube que queda en el lugar.
 // Beat em up al compas. Los malos rodean; el director elige quien pega y avisa dos pulsos antes. Pegarle a tiempo al que ataca = contra.
 import { Juego, clamp, azar } from './juego.js'; import { NADA } from './dos.js';
 export const TIPOS = { rata: { hp: 3, v: 2.3, d: 12, s: .56 }, cazador: { hp: 3, v: 2, d: 12, s: .56 }, chancho: { hp: 8, v: 1.5, d: 17, s: .68 }, perro: { hp: 3, v: 4.2, d: 12, s: .5 }, virus: { hp: 3, v: 2.6, d: 9, s: .8 }, troyano: { hp: 9, v: 1.5, d: 15, s: 1.3 }, polilla: { hp: 1.5, v: 2.8, d: 8, s: .9 }, fantasma: { hp: 3, v: 2, d: 12, s: .8 }, auto: { hp: 3, v: 2.6, d: 12, s: .5 }, tanque: { hp: 8, v: 1.4, d: 16, s: .7 }, heli: { hp: 3, v: 2.5, d: 11, s: .7, vuela: true } };
@@ -9,9 +9,9 @@ export class Pelea extends Juego {
   get cuerpos() { return true; }
   /** de a dos, cada malo va por uno: mitad y mitad */
   presa(e) { return this.coop ? e.id % 2 : 0; }
-  get alcance() { return this.quien ? 3 : 2.35; }
+  get alcance() { return this.quien ? 3.8 : 3.2; }
   get cambiable() { return true; }
-  estilo(q, n) { return q ? `BRIZ: patada larga que barre (${n.A}) y nube que queda (${n.B})` : `SEH: piñas rápidas (${n.A}) y bola que va lejos (${n.B})`; }
+  estilo(q, n) { return q ? `BRIZ: bocanada larga que barre (${n.A}) y nube que queda (${n.B})` : `SEH: bolitas de humo rápidas (${n.A}) y bola grande que va lejos (${n.B})`; }
   /** el que estaba atras pasa adelante, cada uno en el lugar del otro */
   alRelevo() { const { j, b } = this, { x, y } = b; b.x = j.x; b.y = j.y; j.x = clamp(x, AREA.x0, AREA.x1); j.y = clamp(y, AREA.y0, AREA.y1); j.vx = j.vy = 0; j.combo = 0; }
   crear(tipo, x, y, d = {}) { const T = TIPOS[tipo], hp = T.hp * (this.coop ? 1.35 : 1), e = { id: this.id++, tipo, x, y, hp, max: hp, mira: -Math.sign(x) || 1, atur: -9, tocado: -9, nace: this.t, f: azar(this.id * 3.1), ...d }; this.mal.push(e); return e; }
@@ -41,15 +41,17 @@ export class Pelea extends Juego {
     const mx = clamp(dx, -8.8, 8.8) - e.x, my = dy - e.y, m = Math.hypot(mx, my); if (m > .05) { const q = Math.min(1, v * (t < (e.lento ?? -9) ? .55 : 1) * dt / m); e.x += mx * q; e.y += my * q; e.anda = m > .3 ? 1 : 0; } else e.anda = 0; e.mira = o.x < e.x ? -1 : 1;
   }
   golpeado(e, d) { this.j.atur = this.t + .2; this.j.vx = Math.sign(this.j.x - e.x) * 6; this.danar(d * 1.5, { x: this.j.x, e }); }
-  herir(e, d, q, como) { const { t } = this, hu = como == 'nube'; if (e.muerto) return; e.hp -= d; e.tocado = t; const contra = !hu && e.atk && q && Math.abs(e.atk.t - t) < .2; if (e.atk && !hu && (q || como == 'super')) e.atk = null; if (contra) { e.hp -= d; this.puntos += 200; } if (!hu) { if (q) e.atur = t + .4; e.vx = Math.sign(e.x - this.j.x || 1) * (q ? como == 'patada' ? 6.5 : 4 : 0); } this.emitir(hu ? 'humazo' : 'impacto', { q, x: e.x, y: e.y, contra, como, e }); this.enGolpe?.(e, q); if (e.hp <= 0) { e.muerto = t; e.vx = Math.sign(e.x - this.j.x || 1) * 7; this.bajas++; this.puntos += 250; if (q) this.vida = Math.min(100, this.vida + 1.5); this.emitir('baja', { e }); this.alBajar?.(e); } }
+  herir(e, d, q, como) { const { t } = this, hu = como == 'nube'; if (e.muerto) return; e.hp -= d; e.tocado = t; const contra = !hu && e.atk && q && Math.abs(e.atk.t - t) < .2; if (e.atk && !hu && (q || como == 'super')) e.atk = null; if (contra) { e.hp -= d; this.puntos += 200; } if (!hu) { if (q) e.atur = t + .4; e.vx = Math.sign(e.x - this.j.x || 1) * (q ? como == 'bocanada' ? 6.5 : 4 : 0); } this.emitir(hu ? 'humazo' : 'impacto', { q, x: e.x, y: e.y, contra, como, e }); this.enGolpe?.(e, q); if (e.hp <= 0) { e.muerto = t; e.vx = Math.sign(e.x - this.j.x || 1) * 7; this.bajas++; this.puntos += 250; if (q) this.vida = Math.min(100, this.vida + 1.5); this.emitir('baja', { e }); this.alBajar?.(e); } }
   cercanos(r = this.alcance, a = 1) { const { j } = this; return this.mal.filter((e) => !e.muerto && Math.abs(e.x - j.x) < r && Math.abs(e.y - j.y) < a * 1.05 && Math.abs(e.x) < 8 && !(TIPOS[e.tipo].vuela && !this.pegaAire)).sort((p, q) => (q.atk ? 1 : 0) - (p.atk ? 1 : 0) || Math.abs(p.x - j.x) - Math.abs(q.x - j.x)); }
   pulsar(b, t = this.t) { if (this.fin || (b != 'A' && b != 'B') || this.enSuper) return; if (this.esSuper(b, t)) { for (const e of this.mal) if (!e.muerto && Math.abs(e.x) < 8.6) this.herir(e, 9, 'perfecto', 'super'); return; } if (b == 'A') this.golpear(t); else this.soplar(t); }
   fuerza(q) { return q == 'perfecto' ? 2 : q ? 1.35 : .25; }
+  /** la bola de humo que se ve: sale de la boca y llega al malo, o se deshace donde termina el alcance */
+  humito(e, q, d = {}) { const { j } = this; this.emitir('humito', { q, x: j.x, y: j.y, m: j.mira, x1: e ? e.x : j.x + j.mira * this.alcance * (q === null ? .5 : .85), y1: e ? e.y : j.y, e, ...d }); }
   /** Briz: una por pulso, pega a todos los de adelante y los corre; la tercera seguida gira y barre los dos lados */
   patear(t) {
-    const { j, g } = this; if (this.t - j.golpe < g.p * .6) return; const q = this.juicio(t), l = this.cercanos(), e = l[0]; j.golpe = this.t; if (!e) { this.emitir('aire', { b: 'A' }); return; }
+    const { j, g } = this; if (this.t - j.golpe < g.p * .6) return; const q = this.juicio(t), l = this.cercanos(), e = l[0]; j.golpe = this.t; if (!e) { this.humito(null, q, { ancho: 1 }); this.emitir('aire', { b: 'A' }); return; }
     j.mira = Math.sign(e.x - j.x) || 1; if (q) { this.acierto(q); j.combo = this.t - j.comboT < g.p * 2.4 ? j.combo + 1 : 1; j.comboT = this.t; } else { j.combo = 0; this.racha = 0; }
-    const gira = j.combo >= 3; if (gira) { j.combo = 0; j.molinete = this.t; } for (const o of q ? l.filter((o) => gira || (o.x - j.x) * j.mira >= 0) : [e]) this.herir(o, this.fuerza(q) * (gira ? 1.2 : .75), q, 'patada'); if (gira) this.emitir('molinete', { x: j.x, y: j.y });
+    const gira = j.combo >= 3; if (gira) { j.combo = 0; j.molinete = this.t; } this.humito(q ? null : e, q, { ancho: 1, gira }); for (const o of q ? l.filter((o) => gira || (o.x - j.x) * j.mira >= 0) : [e]) this.herir(o, this.fuerza(q) * (gira ? 1.2 : .75), q, 'bocanada'); if (gira) this.emitir('molinete', { x: j.x, y: j.y });
   }
   /** Briz: nube quieta que lastima en cada pulso y frena; no corta los ataques */
   nublar(t) { const { j, g } = this; if (this.t - j.bola < g.p * 1.5) return; const q = this.juicio(t), e = this.blanco(); j.bola = this.t; if (e) j.mira = Math.sign(e.x - j.x) || 1; if (q) this.acierto(q, .6); else this.racha = 0; this.nubes = [{ x: j.x + j.mira * (e ? clamp(Math.abs(e.x - j.x), 1.2, 3) : 1.8), y: e ? clamp(e.y, j.y - 1.1, j.y + 1.1) : j.y, q, d: q == 'perfecto' ? .8 : q ? .55 : .15, nace: this.t, tic: this.t, hasta: this.t + g.p * (q == 'perfecto' ? 3.9 : q ? 2.9 : .6) }]; this.emitir('bola', { q }); }
@@ -57,9 +59,9 @@ export class Pelea extends Juego {
   /** el mas cercano, primero de los que tiene enfrente */
   blanco() { const { j } = this, d = (e) => (Math.sign(e.x - j.x) == j.mira ? 0 : 5) + Math.abs(e.x - j.x); return this.mal.filter((e) => !e.muerto && Math.abs(e.x) < 8.4).sort((a, b) => d(a) - d(b))[0]; }
   golpear(t) {
-    if (this.quien) return this.patear(t); const { j, g } = this; if (this.t - j.golpe < .17) return; const q = this.juicio(t), l = this.cercanos(), e = l[0]; j.golpe = this.t; if (!e) { j.combo = 0; this.emitir('aire', { b: 'A' }); return; }
-    j.mira = Math.sign(e.x - j.x) || 1; const d = Math.abs(e.x - j.x); if (d > 1.3) j.x = clamp(j.x + j.mira * Math.min(.9, d - 1.3), AREA.x0, AREA.x1);
-    if (q) { this.acierto(q); j.combo = this.t - j.comboT < g.p * 1.4 ? j.combo + 1 : 1; j.comboT = this.t; } else { j.combo = 0; this.racha = 0; } const fuego = j.combo >= 4; if (fuego) j.combo = 0; this.herir(e, this.fuerza(q) * (fuego ? 1.6 : 1), q, 'A'); if (fuego) { for (const o of l.slice(1)) this.herir(o, 2, q, 'A'); this.emitir('fogonazo', { x: e.x, y: e.y }); }
+    if (this.quien) return this.patear(t); const { j, g } = this; if (this.t - j.golpe < .17) return; const q = this.juicio(t), l = this.cercanos(), e = l[0]; j.golpe = this.t; if (!e) { j.combo = 0; this.humito(null, q); this.emitir('aire', { b: 'A' }); return; }
+    j.mira = Math.sign(e.x - j.x) || 1;
+    if (q) { this.acierto(q); j.combo = this.t - j.comboT < g.p * 1.4 ? j.combo + 1 : 1; j.comboT = this.t; } else { j.combo = 0; this.racha = 0; } const fuego = j.combo >= 4; if (fuego) j.combo = 0; this.humito(e, q, { fuego }); this.herir(e, this.fuerza(q) * (fuego ? 1.6 : 1), q, 'A'); if (fuego) { for (const o of l.slice(1)) this.herir(o, 2, q, 'A'); this.emitir('fogonazo', { x: e.x, y: e.y }); }
   }
-  soplar(t) { if (this.quien) return this.nublar(t); const { j, g } = this; if (this.t - j.bola < g.p * .4) return; const q = this.juicio(t); j.bola = this.t; const e = this.blanco(); if (e) j.mira = Math.sign(e.x - j.x) || 1; if (q) this.acierto(q, .6); else this.racha = 0; this.bolas.push({ pj: this.turno, x: j.x + j.mira * .8, y: e ? clamp(e.y, j.y - 1.1, j.y + 1.1) : j.y, v: j.mira * (q ? 10 : 4.5), q, d: q == 'perfecto' ? 1.7 : q ? 1.1 : .2, muere: this.t + (q ? 2 : .35) }); this.emitir('bola', { q }); }
+  soplar(t) { if (this.quien) return this.nublar(t); const { j, g } = this; if (this.t - j.bola < g.p * .4) return; const q = this.juicio(t); j.bola = this.t; const e = this.blanco(); if (e) j.mira = Math.sign(e.x - j.x) || 1; if (q) this.acierto(q, .6); else this.racha = 0; this.bolas.push({ pj: this.turno, nace: this.t, x: j.x + j.mira * .8, y: e ? clamp(e.y, j.y - 1.1, j.y + 1.1) : j.y, v: j.mira * (q ? 10 : 4.5), q, d: q == 'perfecto' ? 1.7 : q ? 1.1 : .2, muere: this.t + (q ? 2 : .35) }); this.emitir('bola', { q }); }
 }

@@ -28,12 +28,12 @@ Se cambia en cualquier momento en 01, 03, 05, 06, 08, 09, 10, 12, 14, 15 y 17. E
 
 | | Seh | Briz |
 |---|---|---|
-| A | piñas rápidas a uno solo; a la cuarta, fogonazo | patada lenta y larga que barre a varios; a la tercera, molinete para los dos lados |
-| B | bola de humo que va lejos | nube que queda, lastima en cada pulso y frena |
-| 03 | pisotón alrededor | patadón para adelante, llega a los helicópteros |
+| A | bolitas de humo rápidas a uno solo; a la cuarta, fogonazo | bocanada lenta y larga que barre a varios; a la tercera, molinete para los dos lados |
+| B | bola grande de humo que va lejos | nube que queda, lastima en cada pulso y frena |
+| 03 | pisotón alrededor | bocanada para adelante, llega a los helicópteros |
 | 05 | abanico de cartas, nube que dura | encomienda que atraviesa, nube más grande y corta |
 | 06 | B es el giro con la virulana | B es la nube |
-| 17 | piñas en serie, bola rápida | patada larga y pesada, nube que se come los casquillos |
+| 17 | bolitas en serie, bola rápida | bocanada larga y pesada, nube que se come los casquillos |
 
 En 09, 10 y 14 no hay pelea: cambia quién va adelante. En 02, 04, 07, 11, 13, 16, 18 y 19 juegan los dos a la vez y no hay botón.
 
