@@ -1,0 +1,69 @@
+# ANIMALDITOS: ERROR 404
+
+El disco entero hecho juego: 19 temas, 19 niveles. Corre en el navegador (compu, joystick o celular).
+
+## Jugar
+
+```
+npm install        (solo la primera vez)
+npm run jugar      abre http://127.0.0.1:5180
+npm run celu       lo mismo, visible desde el telefono en la misma red wifi
+```
+
+Moverse: WASD, flechas o stick. Botón A: J o Z. Botón B: K o X. Cambiar entre Seh y Briz: L o C (X en el joystick, botón verde en el celu). Pausa: Escape.
+
+## De a dos
+
+"Jugar de a dos" en el inicio, en la misma pantalla. Jugador 1: WASD, F (A) y G (B). Jugador 2: flechas, K (A) y L (B), o 1 y 2 del teclado numérico. Con un joystick lo usa el 2; con dos, uno cada uno. C (o X): se cambian los personajes. Vida, humo y puntos son compartidos; los récords se guardan aparte.
+
+- **01, 03, 06, 08, 12, 14, 15 y 17:** dos cuerpos, cada uno el suyo. En el 08 el que tiene el porro lo pasa con B.
+- **05:** los dos manejan la misma paloma y los dos disparan.
+- **El resto:** Seh toca las A, Briz las B, y las dobles van juntos. Cualquiera de los dos mueve.
+
+La parte común está en `src/nucleo/dos.js`: las reglas hablan de `this.j` y `como(i, f)` las corre en el lugar del jugador `i`.
+
+## Seh y Briz
+
+Se cambia en cualquier momento en 01, 03, 05, 06, 08, 09, 10, 12, 14, 15 y 17. En el 08 cambiar es pasar el porro.
+
+| | Seh | Briz |
+|---|---|---|
+| A | piñas rápidas a uno solo; a la cuarta, fogonazo | patada lenta y larga que barre a varios; a la tercera, molinete para los dos lados |
+| B | bola de humo que va lejos | nube que queda, lastima en cada pulso y frena |
+| 03 | pisotón alrededor | patadón para adelante, llega a los helicópteros |
+| 05 | abanico de cartas, nube que dura | encomienda que atraviesa, nube más grande y corta |
+| 06 | B es el giro con la virulana | B es la nube |
+| 17 | piñas en serie, bola rápida | patada larga y pesada, nube que se come los casquillos |
+
+En 09, 10 y 14 no hay pelea: cambia quién va adelante. En 02, 04, 07, 11, 13, 16, 18 y 19 juegan los dos a la vez y no hay botón.
+
+## Dónde está cada cosa
+
+| Qué | Archivo |
+|---|---|
+| Diálogos y escenas entre temas | `src/cine/guion.js` |
+| Créditos y links para escuchar | `src/cine/creditos.js` (los links vacíos no se muestran) |
+| Ataques de Seh y Briz en las peleas | `src/nucleo/pelea.js` |
+| Orden, títulos y sonidos de los niveles | `src/niveles/indice.js` |
+| Reglas y dificultad de un nivel | `src/niveles/nXX/reglas.js` (`SEC` son las partes, y cada una es un punto de retorno) |
+| Dibujo de un nivel | `src/niveles/nXX/vista.js` |
+| Personajes, objetos, fondos | `src/motor/elenco.js`, `utileria.js`, `fondos.js` |
+| Tempo y arranque de cada tema | `data/niveles/grillas.json` |
+| Audio (voz y banda separadas) | `audio/` |
+
+Las reglas no saben nada de gráficos ni de audio: por eso se pueden probar con un jugador simulado.
+
+## Pruebas
+
+```
+npm test                              reglas de los 19 niveles con el jugador simulado
+node tests/bots.mjs 01,06             cuánto se gana según el error de tiempo
+node tests/fotos.mjs 01:20,60 c05:7   fotos de niveles y de cinemáticas (c), en .cache/fotos
+node tests/flujo.mjs menu|celu|disco  recorre el juego de verdad en Chrome
+node tests/flujo.mjs final 12         juega el último tramo de un nivel en tiempo real
+```
+
+## Si cambia la mezcla de un tema
+
+`tools/separar.py N`, borrar `audio/NN-*.mp3` y correr `tools/exportar.py N`. Si cambió el tempo o el comienzo, corregir `grillas.json`.
+Los WAV originales solo se leen.

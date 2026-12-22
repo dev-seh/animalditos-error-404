@@ -1,0 +1,13 @@
+// 04 Q esta bien Q esta mal: control policial. Cada objeto llega al pulso: A = mostrar (esta bien), B = esconder (esta mal). La orden del dia cambia.
+import { Compas } from '../../nucleo/compas.js'; import { azar } from '../../nucleo/juego.js';
+// objeto: [dibujo, nombre, esta mal de entrada]
+export const COSAS = { faso: ['faso', 'FASO', 1], hoja: ['hoja', 'HOJA', 1], planta: ['maceta', 'PLANTA', 1], tuca: ['tuca', 'TUCA', 1], picador: ['picador', 'PICADOR', 1], mate: ['mate', 'MATE', 0], paty: ['paty', 'PATY', 0], medias: ['medias', 'MEDIAS', 0], disco: ['disco', 'EL DISCO', 0], cafe: ['cafe', 'CAFÉ', 0], pato: ['pato', 'PATITO', 0], pizza: ['pizza', 'PIZZA', 0], cactus: ['cactus', '"CACTUS"', 1], oregano: ['oregano', '"ORÉGANO"', 1], talco: ['talco', 'TALCO', 0] };
+export const SEC = [{ c: 0, nombre: 'BUENAS NOCHES', orden: 'Lo verde está mal', lista: ['faso', 'hoja', 'mate', 'paty', 'medias', 'tuca'], cambia: [] }, { c: 14, nombre: 'ABRÍ LA MOCHILA', orden: 'El "cactus" no es un cactus', lista: ['cactus', 'oregano', 'planta', 'disco', 'cafe', 'pizza', 'pato'], cambia: [] }, { c: 28, nombre: 'ORDEN NUEVA', orden: 'Ahora el MATE y el PATY están mal', lista: ['mate', 'paty', 'cafe', 'medias', 'faso', 'disco', 'cactus'], cambia: ['mate', 'paty'] }, { c: 43, nombre: 'CÓDIGOS IMPLÍCITOS', orden: 'Ramírez se fumó uno: ¡AL REVÉS!', lista: ['faso', 'hoja', 'mate', 'pizza', 'tuca', 'pato', 'planta', 'talco'], cambia: Object.keys(COSAS) }];
+export const RITMO = [[2, 14, 4], [14, 28, 2], [28, 43, 2], [43, 56, 2]];
+export class Control extends Compas {
+  partitura() { const r = []; for (const [a, b, d] of RITMO) for (let k = a * 4; k < b * 4; k += d) { const f = SEC.findLastIndex((s) => k >= s.c * 4), S = SEC[f]; if (k - S.c * 4 < 8) continue; if (d == 2 && f && azar(k * 3.3) < .22 && k % 8 == 6) { r.push(this.cosa(k, S)); r.push(this.cosa(k + 1, S)); continue; } r.push(this.cosa(k, S)); } return r; }
+  cosa(k, S) { const q = S.lista[Math.floor(azar(k * 1.9 + 3) * S.lista.length)], mal = COSAS[q][2] ^ (S.cambia.includes(q) ? 1 : 0); return { k, cosa: q, mal, b: mal ? 'B' : 'A', antes: 3.5 }; }
+  armar() { this.usaHumo = true; } costo() { return 13; } mover(dt, mov) { if (this.coop) return; const x = Math.abs(mov.x) > .6 ? Math.sign(mov.x) : 0; if (x && x != this.xa) this.pulsar(x > 0 ? 'A' : 'B'); this.xa = x; } alSuper() { for (const a of this.act) if (!a.listo) this.acertar(a, 'perfecto'); }
+}
+export const crear = (g, o) => new Control(g, SEC, o);
+export const ayuda = (s, n) => s.t < s.tc(4) ? `${n.A} o derecha: mostrar   ${n.B} o izquierda: esconder` : s.t - s.tc(s.s.c) < s.g.p * 9 ? s.s.orden : '';

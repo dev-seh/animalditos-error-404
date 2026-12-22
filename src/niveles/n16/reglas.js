@@ -1,0 +1,13 @@
+// 16 1MG: microjuegos. Cada dos compases cambia todo: un verbo, una escena, y cuatro o cinco pulsos para resolverlo.
+import { Compas } from '../../nucleo/compas.js'; import { azar, clamp } from '../../nucleo/juego.js';
+// verbo, notas (en pulsos dentro de los 2 compases; las primeras 3 son para leer) y si se resuelve moviendose
+export const MICRO = { pisa: ['¡PISÁ!', 'A:4,5,6'], salta: ['¡SALTÁ!', 'A:3,5,7'], sopla: ['¡SOPLÁ!', 'B:4,5,6,7'], esconde: ['¡ESCONDÉ!', 'B:3,5,6'], junta: ['¡PASALO!', 'A:4|B:5|A:6|B:7'], estornuda: ['¡AGUANTÁ!', 'x:7'], corre: ['¡CORRETE!', 'm:4,6'], ataja: ['¡ATAJÁ!', 'p:4,6'], todo: ['¡LOS DOS!', 'AB:4,6'], canta: ['¡CANTÁ!', 'A:4,4.5,5|B:6,7'] };
+export const SEC = [{ c: 0, nombre: '0,25 MG', l: ['pisa', 'salta', 'sopla', 'corre'] }, { c: 18, nombre: '0,5 MG', l: ['esconde', 'junta', 'ataja', 'pisa', 'estornuda'] }, { c: 36, nombre: '0,75 MG', l: ['todo', 'canta', 'corre', 'sopla', 'salta', 'junta'] }, { c: 54, nombre: '1 MG', l: ['canta', 'todo', 'ataja', 'esconde', 'junta', 'corre', 'estornuda', 'pisa'] }, { c: 70, nombre: 'LA NOCHE DURA MÁS QUE EL DÍA', l: ['todo', 'canta', 'salta', 'ataja', 'junta', 'sopla'] }];
+export class Micro extends Compas {
+  partitura() { const r = []; this.juegos = []; for (let c = 2; c < 83; c += 2) { const f = SEC.findLastIndex((s) => c >= s.c), l = SEC[f].l; let i = c / 2 + Math.floor(azar(c) * 2); if (l[i % l.length] == this.juegos.at(-1)?.m) i++; const m = l[i % l.length], k0 = c * 4; const M = { m, c, k0, verbo: MICRO[m][0], n: 0 }; this.juegos.push(M); for (const g of MICRO[m][1].split('|')) { const [b, ns] = g.split(':'); for (const n of ns.split(',')) { const a = { k: k0 + +n, m: M, i: M.n++, antes: Math.min(+n, 3), f: azar(k0 + +n) }; if (b == 'm' || b == 'p') { a.mueve = b; a.x = Math.floor(azar(k0 * 1.3 + +n * 2.1) * 3) - 1; } else a.b = b; r.push(a); } } } return r; }
+  armar() { this.j = { x: 0 }; this.carril = 0; this.usaHumo = false; } get actual() { const c = this.g.k(this.t) / 4; return this.juegos.findLast((j) => c >= j.c); } costo() { return 10; }
+  mover(dt, mov) { this.carril = Math.abs(mov.x) > .4 ? Math.sign(mov.x) : this.actual && ['corre', 'ataja'].includes(this.actual.m) ? this.carril : 0; this.j.x += (this.carril * 3.2 - this.j.x) * (1 - Math.exp(-dt * 16)); }
+  seguir(a) { if (a.mueve && !a.ya && this.t >= a.t) { a.ya = 1; const en = Math.abs(this.j.x - a.x * 3.2) < 1.2; if ((a.mueve == 'm') != en) this.acertar(a, 'perfecto'); else this.fallar(a); } }
+}
+export const crear = (g, o) => new Micro(g, SEC, o);
+export const ayuda = (s, n) => s.t < s.tc(2) ? 'Hacé lo que dice el cartel, en el pulso' : '';

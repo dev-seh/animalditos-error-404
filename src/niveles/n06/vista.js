@@ -1,0 +1,7 @@
+import { VistaPelea, en } from '../../motor/vista.js'; import { P, card, clamp } from '../../motor/lib.js'; import { obj } from '../../motor/sets.js';
+export default class extends VistaPelea {
+  armar() { this.malos = { virus: 12, troyano: 6 }; this.capas([['placa', 1]]); super.armar(); this.objs('viru', 1, 122, 1.2); const rayo = (k, c) => () => card('rayo' + k, [-10, -.35, 10, .35], (g) => { const p = []; for (let i = 0; i < 41; i++) p.push([-10 + i * .5, i % 2 ? .18 : -.18]); P.line(g, p, c + '66', .3); P.line(g, p, c, .1); }, { lit: false, cast: false, ppu: 70 }); this.pool('rayo', rayo('a', '#7dff9a'), 2, 119); this.pool('fila', () => card('filaR', [-10, -.35, 10, .35], (g) => P.rect(g, -10, -.28, 20, .56, '#ffd23b'), { lit: false, cast: false, ppu: 30, opacity: .35 }), 3, 8); }
+  encima(t) { const { sim } = this, j = sim.js?.[sim.quienes.indexOf(0)] ?? sim.j, d = t - sim.giro; for (const p of sim.pul) { if (t < p.t) { this.saca('fila', 0, p.y, 1); this.aro(-6.4 * p.d, p.y + .6, p.t, .5); this.saca('bpega', -6.4 * p.d, p.y + .6, .5); } else this.saca('rayo', 0, p.y + .35, 1); } if (d < .35) { const a = d / .35 * 9; this.saca('viru', j.x + Math.cos(a) * 1.7, j.y + 1.1 + Math.sin(a) * .35, 1.1, a * 2); } else this.saca('viru', j.x - j.mira * .75, j.y + .85, .7, 0, 19); }
+  mas(e, x, y) { if (e.tipo == 'duplica') { this.pum(e.x, e.y + 1, 5); this.cartel('mal', e.x, e.y + 2.6); } if (e.tipo == 'chispazo') this.sac(.4); if (e.tipo == 'giro' && e.q) this.pum(x, y + 1.2, 6); }
+  antes() { this.stage.light({ amb: '#d0ffe8', ambI: 1.7 }); }
+}

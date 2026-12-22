@@ -1,0 +1,116 @@
+{
+ "01": {
+  "titulo": "TEMPORADA DE CAZA",
+  "bpm": 90,
+  "t0": 2.038,
+  "dur": 143.17
+ },
+ "02": {
+  "titulo": "N.D.S.",
+  "bpm": 87,
+  "t0": 0.722,
+  "dur": 185.91
+ },
+ "03": {
+  "titulo": "GALLETITA TROPICANA",
+  "bpm": 88,
+  "t0": 0.062,
+  "dur": 110.59
+ },
+ "04": {
+  "titulo": "Q ESTA BIEN Q ESTA MAL",
+  "bpm": 77,
+  "t0": 1.983,
+  "dur": 181.03
+ },
+ "05": {
+  "titulo": "POSTDATA (con Yordu)",
+  "bpm": 89,
+  "t0": 0.005,
+  "dur": 156.91
+ },
+ "06": {
+  "titulo": "ANTIVIRULANA",
+  "bpm": 94,
+  "t0": -0.008,
+  "dur": 170.6
+ },
+ "07": {
+  "titulo": "DR PEPA",
+  "bpm": 97,
+  "t0": 0.644,
+  "dur": 107.66
+ },
+ "08": {
+  "titulo": "ALTO RANCIO",
+  "bpm": 98,
+  "t0": 1.544,
+  "dur": 235.34
+ },
+ "09": {
+  "titulo": "GLORIA",
+  "bpm": 95,
+  "t0": 0.777,
+  "dur": 185.93
+ },
+ "10": {
+  "titulo": "PIU AVANTI (interludio)",
+  "bpm": 91,
+  "t0": 2.363,
+  "dur": 96.52
+ },
+ "11": {
+  "titulo": "MODO ZEN-CILLO",
+  "bpm": 93,
+  "t0": 0.11,
+  "dur": 166.4
+ },
+ "12": {
+  "titulo": "LA COSA VERDE SECA",
+  "bpm": 89,
+  "t0": 2.512,
+  "dur": 213.12
+ },
+ "13": {
+  "titulo": "EL QUE ADIVINA",
+  "bpm": 94,
+  "t0": 0.1,
+  "dur": 168.86
+ },
+ "14": {
+  "titulo": "ALHAJAS",
+  "bpm": 89,
+  "t0": 0.13,
+  "dur": 129.25
+ },
+ "15": {
+  "titulo": "EL VELON",
+  "bpm": 84,
+  "t0": -0.049,
+  "dur": 232.76
+ },
+ "16": {
+  "titulo": "1MG",
+  "bpm": 80,
+  "t0": 2.645,
+  "dur": 254.52
+ },
+ "17": {
+  "titulo": "INSPECTOR COBANI",
+  "bpm": 88,
+  "t0": 0.05,
+  "dur": 156.11
+ },
+ "18": {
+  "titulo": "LOWRIDER",
+  "bpm": 100,
+  "t0": 0.0,
+  "dur": 200.3
+ },
+ "19": {
+  "titulo": "EL TIEMPO PASA",
+  "bpm": 89,
+  "t0": 1.049,
+  "dur": 295.56
+ }
+}

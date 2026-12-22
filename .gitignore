@@ -1,0 +1,16 @@
+# solo en esta compu
+.cache/
+.venv/
+__pycache__/
+data/temas/
+archivo/
+tools/
+
+# de three se sube lo que usa la pagina
+/node_modules/*
+!/node_modules/three/
+/node_modules/three/*
+!/node_modules/three/LICENSE
+!/node_modules/three/build/
+/node_modules/three/build/*
+!/node_modules/three/build/three.module.js

@@ -1,0 +1,19 @@
+import { Vista } from '../../motor/vista.js'; import { clamp, lerp, ease, back, twos } from '../../motor/lib.js';
+const Y = -2.35;
+export default class extends Vista {
+  armar() { this.capas([['feria', 0]]); this.zorro = this.pu('zorro', 10); this.capas([['mesa', 0]], 20); this.seh = this.pu('seh', 60); this.briz = this.pu('briz', 59); for (let i = 0; i < 4; i++) this.objs('vaso', 4, 40, 1); this.objs('tuca', 2, 38, 2.2); this.objs('cruz', 1, 180, 1.4); this.objs('tick', 1, 180, 1.4); this.objs('llave', 1, 181, 1.3); this.pub = ['cabra', 'vaca', 'oveja'].map((k, i) => { const p = this.pu(k, 5); p.x0 = [-8, 7.3, 8.8][i]; return p; }); }
+  alEvento(e) { if (e.tipo == 'gana') { this.cartel(e.q, 0, 1); this.sac(.2); } if (e.tipo == 'trampa') { this.cartel('contra', 0, 1.4); this.sac(.5); this.pum(0, -.2, 9); } if (e.tipo == 'pierde') this.cartel('mal', 0, 1); }
+  dibujar(t, dt) {
+    this.limpiar(); const { sim } = this, { g } = sim, r = sim.r, l = this.lat, k = g.k(t); const gu = r?.trampa && Math.abs(k - r.trampa.k) < 1.1 && !r.trampa.res, agarrado = r?.trampa?.res == 'bien' && k < r.k0 + 15; this.zorro.visible = true;
+    const mz = r?.fase == 'mezcla'; this.actuar(this.zorro, { x: gu ? .25 : 0, y: -3.6 + l * .05, s: 1.05, aL: mz ? -.6 + Math.sin(k * 6.28) * .5 : gu ? -2.4 : -.4, aR: mz ? .6 + Math.sin(k * 6.28 + 1) * .5 : agarrado ? 2.6 : .4, look: gu ? [1, .2] : [(sim.el - 1) * .4, -.7], lid: gu ? .6 : undefined, mouth: agarrado ? 'O' : r?.res == 'mal' ? 'A' : gu ? 'I' : undefined, brow: agarrado ? -.5 : .3, head: gu ? .12 : 0 });
+    this.pub.forEach((p, i) => { p.visible = true; this.actuar(p, { x: p.x0, y: -3.2 + l * .06, s: .7, mouth: r?.res == 'bien' ? 'A' : undefined, aL: r?.res == 'bien' ? -2.5 : -.2, aR: r?.res == 'bien' ? 2.5 : .2 }); }); this.seh.visible = this.briz.visible = true; this.actuar(this.seh, { x: -6.6, y: -6.0 + l * .06, s: .9, look: [.8, 0], aR: r?.fase == 'elegir' && r.elegido == null ? 1.6 : .4, mouth: r?.res == 'mal' ? 'O' : r?.res == 'bien' ? 'E' : undefined }); this.actuar(this.briz, { x: 6.6, y: -6.0 + l * .06, s: .86, flip: true, mouth: r?.res == 'mal' ? 'O' : undefined, aR: r?.trampa && !r.trampa.res && gu ? 2.2 : .4 });
+    if (r) {
+      const X = (i) => (i - (r.n - 1) / 2) * (r.n > 3 ? 2.35 : 2.8), q = k - r.k0, pos = r.orden.map((v, i) => [v, X(i), 0, 0]); // vaso v esta en la ranura i
+      for (const m of r.mov) if (k >= m.k && k < m.k + m.d * .92 && m.v0 != null) { const u = ease((k - m.k) / (m.d * .92)), a = pos.find((z) => z[0] == m.v0), b = pos.find((z) => z[0] == m.v1), xa = X(m.a), xb = X(m.b); if (a) { a[1] = lerp(xa, xb, u); a[2] = Math.sin(u * 3.14) * .55; a[3] = -1; } if (b) { b[1] = lerp(xb, xa, u); b[2] = -Math.sin(u * 3.14) * .55; b[3] = 1; } }
+      const alza = r.fase == 'muestra' ? (q < 2.6 ? back(clamp(q / .5)) : 1 - ease((q - 2.6) / .7)) : 0, fin = r.elegido != null ? back(clamp((t - r.tE) / .25)) : 0, robada = r.trampa?.res == 'mal';
+      for (const [v, x, dy, z] of pos) { const i = r.orden.indexOf(v), esB = v == r.bola, sub = (esB ? alza : alza * .25) + (r.elegido != null && (i == r.elegido || esB) ? fin : 0); this.saca('vaso', x, Y + dy + sub * 1.7, 1 + z * .06 + (i == sim.el && r.fase == 'elegir' && r.elegido == null ? .1 + l * .06 : 0), sub * .25, 40 + (z > 0 ? 3 : 0)); if (esB && (sub > .05) && !(robada && r.fase != 'muestra')) this.saca('tuca', x, Y - .7, 1); if (r.fase == 'elegir' && r.elegido == null && i == sim.el) this.boton('A', x, Y + 1.9 + l * .1, .6); if (r.elegido == i && fin) this.saca(r.res == 'bien' ? 'tick' : 'cruz', x, Y + 3.3, .8); }
+      if (robada && r.res == 'mal' && fin) this.saca('tuca', .9, 1.6, 1, .4, 60); if (gu) this.boton('B', 0, 2.3, .75, g.t(r.trampa.k)); if (agarrado) this.saca('tuca', 1.5, .8, 1, .4, 60);
+    }
+    if (sim.t > sim.dur - 8 && sim.gan) this.saca('llave', 0, .6 + l * .1, 1); this.stage.light({ amb: '#ffe0f0', ambI: 1.7 }); this.efectos(t, dt); this.camara(t, dt, 0, -.4, 1.04);
+  }
+}
