@@ -4,9 +4,9 @@ import { clamp, ease, back, out, lerp, twos } from '../motor/lib.js';
 const S = Math.sin, C = Math.cos, FIESTA = { aL: -2.3, aR: 2.3, mouth: 'A', lid: 0 }, SUSTO = { aL: -2, aR: 2, mouth: 'O', brow: -.4, lid: 0 }, NADA = { aL: undefined, aR: undefined, mouth: undefined, brow: undefined, lid: undefined, look: undefined };
 const giro = (f, k, x, y, s, t, c = 40) => f.saca(k, x, y + S(t * 3) * .12, s, S(t * 2) * .1, c);
 export const FINALES = {
-  // las ratas y los cazadores se chocan entre ellos; cae la consolita
-  '01': { antes: 1, mas: { consola: 1 }, nace: { rata: { x: 11, y: -3.3, s: .56, vel: 8, cap: 28 }, cazador: { x: -11, y: -3.3, s: .56, vel: 8, cap: 28 } }, act: { seh: { x: -3.6, y: -4.1, flip: false }, briz: { x: -5.2, y: -3.6, flip: false } },
-    pasos: [[.02, { act: { rata: { x: 2.6, mouth: 'E' }, cazador: { x: 1, mouth: 'E' } } }], [.3, { fx: 'golpe', sac: .6, act: { rata: { vuela: 1, x: 12, y: -1, r: -9, vel: 11, mouth: 'O' }, cazador: { vuela: 1, x: -12, y: 1, r: 9, vel: 11, mouth: 'O' }, seh: SUSTO, briz: SUSTO } }], [.58, { fx: 'caer', sac: .35 }], [.68, { act: { seh: { ...NADA, look: [.8, -.5] }, briz: { ...NADA, look: [.8, -.5], x: -2.2, y: -4 } } }]],
+  // el lobo y la oveja se chocan entre ellos; cae la consolita
+  '01': { antes: 1, mas: { consola: 1 }, nace: { lobo: { x: 11, y: -3.3, s: .56, vel: 8, cap: 28 }, borrego: { x: -11, y: -3.3, s: .56, vel: 8, cap: 28 } }, act: { seh: { x: -3.6, y: -4.1, flip: false }, briz: { x: -5.2, y: -3.6, flip: false } },
+    pasos: [[.02, { act: { lobo: { x: 2.6, mouth: 'E' }, borrego: { x: 1, mouth: 'E' } } }], [.3, { fx: 'golpe', sac: .6, act: { lobo: { vuela: 1, x: 12, y: -1, r: -9, vel: 11, mouth: 'O' }, borrego: { vuela: 1, x: -12, y: 1, r: 9, vel: 11, mouth: 'O' }, seh: SUSTO, briz: SUSTO } }], [.58, { fx: 'caer', sac: .35 }], [.68, { act: { seh: { ...NADA, look: [.8, -.5] }, briz: { ...NADA, look: [.8, -.5], x: -2.2, y: -4 } } }]],
     al(f) { f.nubeEn(1.8, -3, f.desde(.3) / .5, 10); const q = f.desde(.58) + .5; if (q > 0) { f.saca('consola', 1.8, lerp(6, -3.6, clamp(q / .5) ** 2) + (q > .5 ? Math.abs(S((q - .5) * 9)) * .6 * Math.exp(-(q - .5) * 4) : 0), 1.1, .1 + Math.max(0, .5 - q) * 5, 32); f.nubeEn(1.8, -3.9, f.desde(.58) / .4, 7, .7); } } },
   // llueven galletitas y la pantalla los chupa
   '02': { quedan: ['ndsnumeros0', 'ndsnumeros1'], cy: -.05, z: 1, mas: { galletita: 14 }, act: { seh: { flip: false }, briz: { flip: false } },

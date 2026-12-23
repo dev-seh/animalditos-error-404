@@ -37,10 +37,23 @@ Se cambia en cualquier momento en 01, 03, 05, 06, 08, 09, 10, 12, 14, 15 y 17. E
 
 En 09, 10 y 14 no hay pelea: cambia quién va adelante. En 02, 04, 07, 11, 13, 16, 18 y 19 juegan los dos a la vez y no hay botón.
 
+## El 01 se pelea sin compás
+
+Ovejas y lobos, como dice la letra. No hay aro: se pega cuando uno quiere y todos los golpes valen.
+
+- **Oveja y carnero:** la lana frena las bolitas. La bola grande, la nube o una contra los esquila.
+- **Lobo:** se agazapa y salta. En el estribillo se esconde atrás de la oveja y atacan juntos.
+- **Contra:** el malo amaga (signo rojo) y cuando se tira aparece el botón A: pegarle ahí lo corta y duele más. También se puede esquivar corriéndose.
+- **Aire:** cada bocanada gasta (barra arriba de la cabeza). Si se vacía, un segundo de tos. Seh y Briz tienen pulmones separados.
+- **Rango:** sale de los ataques parados o esquivados contra los recibidos.
+
+El modo está en `src/nucleo/suelta.js`. Para pasar otra pelea a este sistema, su clase tiene que extender `PeleaSuelta` en vez de `Pelea`.
+
 ## Cuándo tocar
 
+
 - **Botón con aro:** el aro, del color del botón, se cierra y llega al blanco justo cuando hay que tocar. Ahí se pone verde y el botón crece. Si se pone rojo, ya te pasaste. La nota que sigue se ve entera; las otras, tenues.
-- **Aro del piso (peleas, 05, 14 y 17):** es el pulso. Pegá cuando el de afuera llega al de adentro y se pone verde.
+- **Aro del piso (peleas menos el 01, 05, 14 y 17):** es el pulso. Pegá cuando el de afuera llega al de adentro y se pone verde.
 - **Aro rojo que se cierra:** no se toca, se esquiva.
 - **Márgenes:** PERFECTO hasta 65 ms para cada lado. BIEN hasta 150 ms en las notas y 130 ms al pegar libre. El modo tranqui los agranda un 40 % (35 % en el 17).
 - **Apretar temprano** (hasta 100 ms antes del margen) corta la racha pero no quema la nota. La segunda vez en la misma nota, sí.
@@ -57,6 +70,7 @@ Los márgenes están en `src/nucleo/ritmo.js` (`VENTANA`), el juicio de las nota
 | Cuándo corta el nivel y empieza el final | `src/nucleo/final.js` |
 | Créditos y links para escuchar | `src/cine/creditos.js` (los links vacíos no se muestran) |
 | Ataques de Seh y Briz en las peleas | `src/nucleo/pelea.js` |
+| Pelea sin compás del 01: aire, contra, esquive | `src/nucleo/suelta.js` |
 | Orden, títulos y sonidos de los niveles | `src/niveles/indice.js` |
 | Reglas y dificultad de un nivel | `src/niveles/nXX/reglas.js` (`SEC` son las partes, y cada una es un punto de retorno) |
 | Minijuegos del 02: orden, compases y patrones | `src/niveles/n02/reglas.js` (`PLAN` y `JUEGOS`) |
