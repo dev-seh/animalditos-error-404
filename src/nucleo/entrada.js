@@ -25,7 +25,7 @@ export class Entrada {
   /** una vez por cuadro. De a dos: con un solo joystick lo usa el 2; con dos, uno cada uno */
   leerPad() { const todos = [...(navigator.getGamepads?.() ?? [])].filter((p) => p?.connected).slice(0, this.dos ? 2 : 1), now = performance.now(); this.ejes = [{ x: 0, y: 0 }, { x: 0, y: 0 }]; this.ejePad = { x: 0, y: 0 };
     todos.forEach((g, n) => { const i = this.dos ? todos.length > 1 ? n : 1 : 0, b = (q) => !!g.buttons[q]?.pressed, pa = this.pad[g.index] ??= {}; let e = radial(g.axes[0] ?? 0, -(g.axes[1] ?? 0)); if (b(12) || b(13) || b(14) || b(15)) e = { x: b(15) - b(14), y: b(12) - b(13) }; this.ejes[i] = e; if (e.x || e.y) { this.ejePad = e; this._d('pad'); }
-      for (const [a, q] of [['A', 0], ['B', 1], ['C', 2], ['pausa', 9]]) { if (b(q) && !pa[a]) { this._d('pad'); this._p(a, now, i); pa[a] = i + 1; } if (!b(q) && pa[a]) { this._s(a, now, pa[a] - 1); pa[a] = 0; } } }); }
+      for (const [a, q] of [['A', 0], ['B', 1], ['C', 2], ['pausa', 9]]) { if (b(q) && !pa[a]) { this._d('pad'); this._p(a, now - g.timestamp >= 0 && now - g.timestamp < 30 ? g.timestamp : now, i); pa[a] = i + 1; } if (!b(q) && pa[a]) { this._s(a, now, pa[a] - 1); pa[a] = 0; } } }); }
   _m(i) { const h = (a) => this.on[a + i] ? 1 : 0, t = i ? { x: 0, y: 0 } : this.toque, x = h('der') - h('izq') + this.ejes[i].x + t.x, y = h('arr') - h('aba') + this.ejes[i].y + t.y, m = Math.hypot(x, y); return m > 1 ? { x: x / m, y: y / m } : { x, y }; }
   mover() { const m = this._m(0); if (this.dos) m.dos = this._m(1); return m; }
 }

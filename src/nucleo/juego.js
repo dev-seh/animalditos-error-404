@@ -6,7 +6,7 @@ export const azar = (n) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453;
 export class Juego {
   constructor(g, secciones, { dif = 1, quien = 0, coop = false } = {}) { this.quien = coop ? 0 : quien; this.coop = coop; this.quienes = [0, 1]; this.turno = 0; this.g = new Grilla(g.bpm, g.t0); this.dur = g.dur; this.sec = secciones; this.dif = dif; this.puntos = 0; this.mejorRacha = 0; this.cuenta = { perfecto: 0, bien: 0, mal: 0 }; this.caidas = 0; this.usaHumo = true; this.iniciar?.(); this.desde(0); }
   tc(c) { return this.g.t(c * 4); }
-  desde(i) { this.fase = i; this.t = this.ini = i ? this.tc(this.sec[i].c) - this.g.p * 4 : 0; this.fin = null; this.ev = []; this.racha = 0; this.ult = {}; this.inv = -9; this.vida = 100; this.humo = i ? this.guardado?.humo ?? 0 : 0; if (i && this.guardado) this.puntos = this.guardado.puntos; this.act = []; this.super = this.cambioT = -9; if (this.coop) { this.turno = 0; this.quien = this.quienes[0]; this.js = null; this.guardaJ = [0, 1].map(() => ({ ult: {}, inv: -9 })); } this.cola = (this.partitura?.() ?? []).sort((a, b) => a.k - b.k).filter((a) => a.k >= this.g.k(this.t) + 1.9); this.sig = 0; this.armar?.(i); }
+  desde(i) { this.fase = i; this.t = this.ini = i ? this.tc(this.sec[i].c) - this.g.p * 4 : 0; this.fin = null; this.ev = []; this.racha = 0; this.ult = {}; this.desvio = this.perdida = null; this.inv = -9; this.vida = 100; this.humo = i ? this.guardado?.humo ?? 0 : 0; if (i && this.guardado) this.puntos = this.guardado.puntos; this.act = []; this.super = this.cambioT = -9; if (this.coop) { this.turno = 0; this.quien = this.quienes[0]; this.js = null; this.guardaJ = [0, 1].map(() => ({ ult: {}, inv: -9 })); } this.cola = (this.partitura?.() ?? []).sort((a, b) => a.k - b.k).filter((a) => a.k >= this.g.k(this.t) + 1.9 && this.g.t(a.k) < this.dur - this.g.p * .9); this.sig = 0; this.armar?.(i); }
   get s() { return this.sec[this.fase]; }
   get holgura() { return this.dif < 1 ? 1.4 : 1; }
   get enSuper() { return this.t < this.super; }
@@ -14,8 +14,8 @@ export class Juego {
   get cambiable() { return false; }
   cambiar() { if (!this.cambiable || this.fin || this.enSuper || this.t < this.cambioT + this.g.p * .5) return false; this.cambioT = this.t; if (this.coop) { this.quienes.reverse(); this.quien = this.quienes[this.turno]; } else { this.quien ^= 1; this.alRelevo?.(); } this.emitir('cambio', { quien: this.quien }); return true; }
   emitir(tipo, d = {}) { this.ev.push({ tipo, t: this.t, pj: this.turno, ...d }); }
-  /** pulso entero = perfecto o bien; medio pulso solo si es exacto */
-  juicio(t) { return juzgar(this.g.error(t), this.holgura) ?? (Math.abs(this.g.error(t, 2)) <= VENTANA.perfecto * .8 * this.holgura ? 'bien' : null); }
+  /** pulso entero = perfecto o bien; medio pulso solo si es exacto. desvio: cuanto antes o despues fue, para mostrarlo */
+  juicio(t) { const err = this.g.error(t), q = juzgar(err, this.holgura, VENTANA.libre), medio = !q && Math.abs(this.g.error(t, 2)) <= VENTANA.perfecto * .8 * this.holgura; this.desvio = medio ? null : { err, q, t: this.t, pj: this.turno }; return medio ? 'bien' : q; }
   acierto(q, extra = 1) { this.cuenta[q]++; this.racha++; this.mejorRacha = Math.max(this.mejorRacha, this.racha); this.puntos += Math.round((q == 'perfecto' ? 300 : 100) * extra * (1 + Math.min(this.racha, 40) / 20)); this.humo = Math.min(100, this.humo + (q == 'perfecto' ? 4 : 1.5)); this.vida = Math.min(100, this.vida + (q == 'perfecto' ? .8 : .3)); }
   danar(n, d = {}) { if (this.t < this.inv || this.enSuper || this.fin) return false; this.inv = this.t + .8; this.cuenta.mal++; this.racha = 0; this.vida -= n * this.dif * (this.coop && this.cuerpos ? .65 : 1); this.emitir('dano', d); if (this.vida <= 0) { this.vida = 0; this.fin = 'apagado'; this.caidas++; this.emitir('apagado'); } return true; }
   avanzar(t, mov = { x: 0, y: 0 }) { while (this.t < t - 1e-9 && !this.fin) this.paso(Math.min(t, this.t + 1 / 90), mov); }

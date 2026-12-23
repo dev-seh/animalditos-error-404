@@ -8,7 +8,7 @@ export class Lowrider extends Compas {
   armar() { this.carr = 1; this.y = CARR[1]; this.trompa = this.cola2 = -9; this.choques = 0; } nacer(a) { if (a.b == 'A' && !a.hoja) a.carr = this.carr; } costo(a) { return a.b == 'AB' ? 15 : 11; }
   mover(dt, mov) { const d = Math.abs(mov.y) > .5 ? -Math.sign(mov.y) : 0; if (d && d != this.da) { this.carr = clamp(this.carr + d, 0, 2); this.emitir('carril'); } this.da = d; this.y += (CARR[this.carr] - this.y) * (1 - Math.exp(-dt * 13)); }
   /** el cono solo molesta si seguis en su carril */
-  fallar(a) { if (a.b == 'A' && a.carr != this.carr) { a.listo = 'bien'; a.esq = 1; this.puntos += 50; return; } super.fallar(a); } puede(a) { return !(a.b == 'A' && a.carr != this.carr); }
+  fallar(a, m) { if (a.b == 'A' && a.carr != this.carr) { a.listo = 'bien'; a.esq = 1; this.puntos += 50; return; } super.fallar(a, m); } puede(a) { return !(a.b == 'A' && a.carr != this.carr); }
   seguir(a) { if (a.hoja && !a.ya && this.t >= a.t) { a.ya = 1; if (a.carr == this.carr) { a.fuera = 1; this.puntos += 200; this.humo = Math.min(100, this.humo + 4); this.emitir('hoja', {}); } } }
   libre(b) { if (b == 'A') this.trompa = this.t; else this.cola2 = this.t; } alAcertar(a) { if (a.b != 'B') this.trompa = this.t; if (a.b != 'A') this.cola2 = this.t; if (a.b != 'A') this.choques++; } alSuper() { for (const a of this.act) if (a.b && !a.listo) { this.acertar(a, 'perfecto'); } }
 }

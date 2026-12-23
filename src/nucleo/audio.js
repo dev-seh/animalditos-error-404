@@ -1,5 +1,5 @@
 // Tema en dos pistas (voz y banda) en un solo reloj, mas efectos sintetizados.
-import { Reloj } from './reloj.js';
+import { Reloj } from './reloj.js'; import { finOido } from './final.js';
 export class Audio {
   constructor() { const C = window.AudioContext ?? window.webkitAudioContext, c = this.c = new C({ latencyHint: 'interactive' }); this.reloj = new Reloj();
     const g = (a, v = 1) => { const n = c.createGain(); n.gain.value = v; n.connect(a); return n; };
@@ -7,12 +7,16 @@ export class Audio {
     this.master = g(this.lim); this.mus = g(this.master, .85); this.sfx = g(this.master, .8); this.filtro = c.createBiquadFilter(); this.filtro.type = 'lowpass'; this.filtro.frequency.value = 20000; this.filtro.connect(this.mus); this.gVoz = g(this.filtro); this.gBanda = g(this.mus);
     const n = this.ruidoB = c.createBuffer(1, c.sampleRate, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     this.src = []; this.sonando = false; this.pos = 0; }
-  async cargar(voz, banda) { const f = async (u) => { const r = await fetch(u); if (!r.ok) throw Error('no se pudo cargar ' + u); return this.c.decodeAudioData(await r.arrayBuffer()); }; [this.bVoz, this.bBanda] = await Promise.all([f(voz), f(banda)]); this.dur = this.bBanda.duration; }
+  async cargar(voz, banda) { const f = async (u) => { const r = await fetch(u); if (!r.ok) throw Error('no se pudo cargar ' + u); return this.c.decodeAudioData(await r.arrayBuffer()); }; [this.bVoz, this.bBanda] = await Promise.all([f(voz), f(banda)]); this.dur = this.bBanda.duration; this.finOido = finOido([this.bVoz, this.bBanda].map((b) => b.getChannelData(0)), this.bBanda.sampleRate); }
   despertar() { return Promise.race([this.c.resume(), new Promise((r) => setTimeout(r, 400))]); }
   volumen(m, s) { this.mus.gain.value = m * m; this.sfx.gain.value = s * s; }
-  async tocar(desde) { this.parar(); await this.c.resume(); const c = this.c, t = c.currentTime + .06; this.t0 = t - desde; this.src = [[this.bVoz, this.gVoz], [this.bBanda, this.gBanda]].map(([b, g]) => { const s = c.createBufferSource(); s.buffer = b; s.connect(g); s.start(t, Math.max(0, desde)); return s; }); this.reloj.reset(); this.reloj.lat = Math.min(.3, c.outputLatency || c.baseLatency || 0); this.sonando = true; this.voz(true, 0); }
+  async tocar(desde) { this.parar(); await this.c.resume(); const c = this.c, t = c.currentTime + .06; this.t0 = t - desde; this.src = [[this.bVoz, this.gVoz], [this.bBanda, this.gBanda]].map(([b, g]) => { const s = c.createBufferSource(); s.buffer = b; s.connect(g); s.start(t, Math.max(0, desde)); return s; }); this.reloj.reset(); this.reloj.lat = this.latencia; this.sonando = true; this.voz(true, 0); }
   parar() { for (const s of this.src) { try { s.stop(); } catch {} s.disconnect(); } if (this.sonando) this.pos = this.tiempo(); this.src = []; this.sonando = false; }
-  tiempo() { return this.sonando ? this.reloj.leer(this.c.currentTime - this.t0) : this.pos; }
+  /** lo que tarda en salir el sonido; con Bluetooth cambia o llega tarde, por eso se vuelve a leer mientras suena y se acerca de a poco */
+  get latencia() { return Math.min(.3, this.c.outputLatency || this.c.baseLatency || 0); }
+  /** golpe de metronomo en el segundo t del contexto. Va directo al master: calibrar funciona aunque los efectos esten en cero */
+  clic(t, fuerte) { const o = this.c.createOscillator(), g = this.c.createGain(); o.type = 'square'; o.frequency.value = fuerte ? 1500 : 1000; g.gain.setValueAtTime(.3, t); g.gain.exponentialRampToValueAtTime(.001, t + .06); o.connect(g).connect(this.master); o.start(t); o.stop(t + .08); return o; }
+  tiempo() { if (this.sonando) this.reloj.lat += (this.latencia - this.reloj.lat) * .02; return this.sonando ? this.reloj.leer(this.c.currentTime - this.t0) : this.pos; }
   /** bien=false ahoga la voz; true la devuelve */
   voz(bien, rampa = .12) { const t = this.c.currentTime; for (const [p, v] of [[this.filtro.frequency, bien ? 20000 : 420], [this.gVoz.gain, bien ? 1 : .55]]) { p.cancelScheduledValues(t); p.setTargetAtTime(v, t, Math.max(.001, rampa)); } }
   // ---------- efectos. cuando = segundo del tema, o nada para ya

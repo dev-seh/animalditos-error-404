@@ -1,8 +1,8 @@
 // node tests/bots.mjs 01,02 (con Seh y con Briz)   mide si cada nivel se gana jugando a tiempo y se pierde a destiempo
 import fs from 'fs'; import { azar, jugador } from './jugador.mjs'; export { azar };
 export const G = JSON.parse(fs.readFileSync(new URL('../data/niveles/grillas.json', import.meta.url)));
-export function jugar(id, crear, { err = () => 0, desde = 0, dt = 1 / 60, quieto = false, dif = 1, hasta = 1e9, quien = 0, cambia = 0, coop = false, solo = null } = {}) {
-  let kC = cambia; const s = crear(G[id], { dif, quien, coop }), P = (b) => s.pulsar(b, s.t), J = coop ? pareja(id, err, solo) : jugador(id, err); if (desde) s.desde(desde);
+export function jugar(id, crear, { err = () => 0, desde = 0, dt = 1 / 60, quieto = false, dif = 1, hasta = 1e9, quien = 0, cambia = 0, coop = false, solo = null, largo = null } = {}) {
+  let kC = cambia; const s = crear(largo ?? G[id], { dif, quien, coop }), P = (b) => s.pulsar(b, s.t), J = coop ? pareja(id, err, solo) : jugador(id, err); if (desde) s.desde(desde);
   while (!s.fin && s.t < Math.min(hasta, G[id].dur + 5)) { if (cambia && s.g.k(s.t) > kC) { kC += cambia; s.cambiar(); } s.avanzar(s.t + dt, quieto ? { x: 0, y: 0 } : J(s, P)); s.ev.length = 0; } return s;
 }
 /** dos jugadores simulados; solo = 0 o 1 deja quieto al otro */

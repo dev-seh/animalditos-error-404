@@ -37,11 +37,24 @@ Se cambia en cualquier momento en 01, 03, 05, 06, 08, 09, 10, 12, 14, 15 y 17. E
 
 En 09, 10 y 14 no hay pelea: cambia quién va adelante. En 02, 04, 07, 11, 13, 16, 18 y 19 juegan los dos a la vez y no hay botón.
 
+## Cuándo tocar
+
+- **Botón con aro:** el aro, del color del botón, se cierra y llega al blanco justo cuando hay que tocar. Ahí se pone verde y el botón crece. Si se pone rojo, ya te pasaste. La nota que sigue se ve entera; las otras, tenues.
+- **Aro del piso (peleas, 05, 14 y 17):** es el pulso. Pegá cuando el de afuera llega al de adentro y se pone verde.
+- **Aro rojo que se cierra:** no se toca, se esquiva.
+- **Márgenes:** PERFECTO hasta 65 ms para cada lado. BIEN hasta 150 ms en las notas y 130 ms al pegar libre. El modo tranqui los agranda un 40 % (35 % en el 17).
+- **Apretar temprano** (hasta 100 ms antes del margen) corta la racha pero no quema la nota. La segunda vez en la misma nota, sí.
+- **Si todo sale antes o tarde:** Opciones, "Calibrar tocando". Conviene repetirlo al cambiar de auriculares.
+
+Los márgenes están en `src/nucleo/ritmo.js` (`VENTANA`), el juicio de las notas en `src/nucleo/compas.js` y el dibujo en `boton`, `aro`, `peligro` y `pulsoPiso` de `src/motor/vista.js`.
+
 ## Dónde está cada cosa
 
 | Qué | Archivo |
 |---|---|
 | Diálogos y escenas entre temas | `src/cine/guion.js` |
+| Escena final de cada nivel | `src/cine/finales.js` (el formato está explicado en `src/motor/final.js`) |
+| Cuándo corta el nivel y empieza el final | `src/nucleo/final.js` |
 | Créditos y links para escuchar | `src/cine/creditos.js` (los links vacíos no se muestran) |
 | Ataques de Seh y Briz en las peleas | `src/nucleo/pelea.js` |
 | Orden, títulos y sonidos de los niveles | `src/niveles/indice.js` |
@@ -52,6 +65,10 @@ En 09, 10 y 14 no hay pelea: cambia quién va adelante. En 02, 04, 07, 11, 13, 1
 | Tempo y arranque de cada tema | `data/niveles/grillas.json` |
 | Audio (voz y banda separadas) | `audio/` |
 
+## El final de cada nivel
+
+Al cargar el tema se mide hasta dónde se escucha de verdad (sin el silencio del archivo). El nivel se juega hasta el último compás que deja 6 segundos o más de música, y ahí empieza la escena final: sale de donde quedó la jugada, muestra el puntaje y termina con el tema para que entre la cinemática siguiente. Los momentos de cada escena van de 0 a 1 y caen siempre en un pulso, así que si cambia la mezcla se acomodan solos. En el 17 el final espera al nocaut. A, Enter o Saltar lo adelantan.
+
 Las reglas no saben nada de gráficos ni de audio: por eso se pueden probar con un jugador simulado.
 
 ## Pruebas
@@ -60,6 +77,9 @@ Las reglas no saben nada de gráficos ni de audio: por eso se pueden probar con 
 npm test                              reglas de los 19 niveles con el jugador simulado
 node tests/bots.mjs 01,06             cuánto se gana según el error de tiempo
 node tests/fotos.mjs 01:20,60 c05:7   fotos de niveles y de cinemáticas (c), en .cache/fotos
+node tests/fotos.mjs f05:0,3,6         fotos del final de un nivel (f05b con Briz, f05c de a dos)
+node tests/pulso.mjs 02:12 01:16       una nota de cada nivel vista a -2, -1, -0,5 y 0 pulsos y 100 ms tarde
+node tests/flujo.mjs calibrar         calibra tocando 80 ms tarde y revisa que lo mida
 node tests/flujo.mjs menu|celu|disco  recorre el juego de verdad en Chrome
 node tests/flujo.mjs final 12         juega el último tramo de un nivel en tiempo real
 ```

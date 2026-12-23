@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { fileURLToPath } from 'node:url';
-import { Sim } from '../src/niveles/n17/sim.js'; import { Grilla, juzgar } from '../src/nucleo/ritmo.js'; import { Reloj } from '../src/nucleo/reloj.js'; import { radial } from '../src/nucleo/entrada.js';
+import { Sim } from '../src/niveles/n17/sim.js'; import { Grilla, juzgar, VENTANA } from '../src/nucleo/ritmo.js'; import { Reloj } from '../src/nucleo/reloj.js'; import { radial } from '../src/nucleo/entrada.js';
 const azar = (n, k) => { let s = n; return () => { s = (s * 16807) % 2147483647; return (s / 2147483647 * 2 - 1) * k; }; };
 /** decide por un jugador: err = error de tiempo al atacar y defender; ataca = usa A y B; defiende = esquiva */
 const cerebro = ({ err, ataca, defiende }) => { let kU = 0, e = err(); const plan = new Map(); return (s) => {
@@ -17,7 +17,7 @@ export function bot({ err = () => 0, desde = 0, ataca = true, defiende = true, d
 }
 if (process.argv[2] == 'medir') { for (const coop of [false, true]) for (const k of [0, .08, .15, .25, .34]) { const r = []; let g = 0; for (let i = 1; i <= 8; i++) { const info = [], s = bot({ err: azar(i * 7919, k), info, coop }); g += s.fin == 'ganaste'; r.push(s.fin + JSON.stringify(info) + s.usos + s.rango()); } console.log(`${coop ? 'COOP' : 'SOLO'} ±${k * 1000}ms`, g + '/8', r.slice(0, 3).join(' | ')); } process.exit(); }
 const ganan = (k, o = {}) => { let g = 0; for (let i = 1; i <= 10; i++) g += bot({ err: azar(i * 104729, k), ...o }).fin == 'ganaste'; return g; };
-test('grilla y ventanas', () => { const g = new Grilla(88, 2.757); assert.ok(Math.abs(g.t(g.k(50)) - 50) < 1e-9); assert.equal(juzgar(.05), 'perfecto'); assert.equal(juzgar(-.1), 'bien'); assert.equal(juzgar(.14), null); });
+test('grilla y ventanas', () => { const g = new Grilla(88, 2.757); assert.ok(Math.abs(g.t(g.k(50)) - 50) < 1e-9); assert.equal(juzgar(.05), 'perfecto'); assert.equal(juzgar(-.1), 'bien'); assert.equal(juzgar(.14, 1, VENTANA.libre), null); });
 test('el reloj no salta y descuenta latencia', () => { let ms = 0; const r = new Reloj(() => ms); r.lat = .04; let ant = -1; for (let i = 0; i < 600; i++) { ms = i * 16.67; const crudo = Math.floor(ms / 1000 / .0107) * .0107, t = r.leer(crudo); if (i > 60) { assert.ok(t > ant); assert.ok(Math.abs(t + .04 - ms / 1000) < .015); } ant = t; } });
 test('zona muerta radial', () => { assert.deepEqual(radial(.1, .1), { x: 0, y: 0 }); const d = radial(1, 1); assert.ok(Math.hypot(d.x, d.y) <= 1.0001); });
 test('de a dos se gana, y quietos se pierde', () => { assert.equal(bot({ coop: true }).fin, 'ganaste'); assert.ok(ganan(.08, { coop: true }) >= 8); for (const i of [1, 2, 3]) assert.equal(bot({ coop: true, desde: i }).fin, 'ganaste', 'fase ' + i); assert.equal(bot({ coop: true, cambia: 9 }).fin, 'ganaste'); assert.notEqual(bot({ coop: true, ataca: false, defiende: false }).fin, 'ganaste'); });
