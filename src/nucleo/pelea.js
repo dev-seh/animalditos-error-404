@@ -11,7 +11,7 @@ export class Pelea extends Juego {
   presa(e) { return this.coop ? e.id % 2 : 0; }
   get alcance() { return this.quien ? 3.6 : 2.9; }
   get golpes() { return GOLPES[this.quien]; }
-  get especial() { return ESPECIAL[this.quien].nombre; }
+  get nomEspecial() { return ESPECIAL[this.quien].nombre; }
   /** golpes de la serie que ya entraron; se pierde si se tarda en seguirla */
   serie(j = this.j) { return this.t - j.comboT < this.g.p * AGUANTA ? j.combo : 0; }
   /** en medio de un especial no se cambia de personaje */

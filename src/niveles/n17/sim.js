@@ -8,7 +8,7 @@ export class Sim {
   tc(c) { return this.g.t(c * 4); }
   /** 0 Seh: piñas y patadas en serie y bola rapida. 1 Briz: golpes largos y pesados, y nube lenta que se come los casquillos */
   get golpes() { return GOLPES[this.quien]; }
-  get especial() { return ESPECIAL[this.quien].nombre; }
+  get nomEspecial() { return ESPECIAL[this.quien].nombre; }
   serie(j = this.j) { return this.t - j.comboT < this.g.p * AGUANTA ? j.combo : 0; }
   get cambiable() { return true; }
   estilo(q, n) { return q ? `BRIZ: golpes largos y pesados (${n.A}), nube que frena casquillos (${n.B})` : `SEH: piñas y patadas en serie (${n.A}) y bola rápida (${n.B})`; }

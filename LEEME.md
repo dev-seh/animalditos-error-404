@@ -30,7 +30,7 @@ Se cambia en cualquier momento en 01, 03, 05, 06, 08, 09, 10, 12, 14, 15 y 17. E
 |---|---|---|
 | A, en ritmo | jab, cruzado, patada y gancho que levanta | revés, patadón y molinete para los dos lados |
 | B | bola grande de humo que va lejos | nube que queda, lastima en cada pulso y frena |
-| A + B, con 40 de humo | **BAJÓN:** le da una seca en el aire, cae en el pulso y larga todo el humo: tumba a los de alrededor y queda una nube que lastima | **ARREBATO:** cuatro bocanadas en la cara, de un enemigo a otro; la última es una humareda para todos los de adelante |
+| A + B (en el celu, el botón amarillo), con 40 de humo | **BAJÓN:** le da una seca en el aire, cae en el pulso y larga todo el humo: tumba a los de alrededor y queda una nube que lastima | **ARREBATO:** cuatro bocanadas en la cara, de un enemigo a otro; la última es una humareda para todos los de adelante |
 | A + B, con 100 de humo | DOBLE SEDA | DOBLE SEDA |
 | 03 | pisotón alrededor | barrida para adelante, llega a los helicópteros |
 | 05 | abanico de cartas, nube que dura | encomienda que atraviesa, nube más grande y corta |
