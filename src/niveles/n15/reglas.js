@@ -11,4 +11,4 @@ export class Velon extends Pelea {
   soplar(t) { const q = this.juicio(t); super.soplar(t); if (q) this.luz = Math.min(1.15, this.luz + .05); }
 }
 export const crear = (g, o) => new Velon(g, SEC, o);
-export const ayuda = (s, n) => s.t < s.tc(5) ? `Las bocanadas a tiempo (${n.A}) avivan el velón` : s.fase == 2 && s.t < s.tc(38) ? 'El finado no está tan finado: corréte del círculo' : s.arde ? '¡El velón arde! Aprovechá la luz' : '';
+export const ayuda = (s, n) => s.t < s.tc(5) ? `Los golpes en ritmo (${n.A}) avivan el velón` : s.fase == 2 && s.t < s.tc(38) ? 'El finado no está tan finado: corréte del círculo' : s.arde ? '¡El velón arde! Aprovechá la luz' : '';

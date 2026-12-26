@@ -9,4 +9,4 @@ export class Cultivo extends Pelea {
   soplar(t) { const { j } = this, p = this.plantas.find((p) => p.hp > 0 && p.n >= 1 && Math.abs(p.x - j.x) < 1.35 && Math.abs(p.y - j.y) < 1.2); if (!p) return super.soplar(t); const q = this.juicio(t); j.golpe = j.corta = this.t; if (!q) { this.emitir('aire', { b: 'B' }); return; } p.n = .15; this.cosechas++; this.acierto(q, 3); this.humo = Math.min(100, this.humo + 15); this.vida = Math.min(100, this.vida + 6); this.emitir('cosecha', { q, x: p.x, y: p.y }); }
 }
 export const crear = (g, o) => new Cultivo(g, SEC, o);
-export const ayuda = (s, n) => s.t < s.tc(4) ? `Cuidá las plantas: ${n.A} a los bichos, en el pulso` : s.plantas.some((p) => p.n >= 1) && s.cosechas < 3 ? `Planta lista: parate al lado y ${n.B} en el pulso` : '';
+export const ayuda = (s, n) => s.t < s.tc(4) ? `Cuidá las plantas: ${n.A} a los bichos, en ritmo` : s.plantas.some((p) => p.n >= 1) && s.cosechas < 3 ? `Planta lista: parate al lado y ${n.B} en el pulso` : '';

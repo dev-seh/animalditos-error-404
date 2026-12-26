@@ -12,10 +12,10 @@ export class Stage {
     this.scene.add(this.amb, k, k.target, this.red, this.blue);
     const v = mkc(480, 270), g = v.getContext('2d'), gr = g.createRadialGradient(240, 125, 90, 240, 135, 300); gr.addColorStop(0, 'rgba(4,4,16,0)'); gr.addColorStop(1, 'rgba(4,4,16,.5)'); g.fillStyle = gr; g.fillRect(0, 0, 480, 270);
     this.vig = this.hud(tex(v), 2000); 
-    const b = mkc(4, 4); b.getContext('2d').fillStyle = '#000'; b.getContext('2d').fillRect(0, 0, 4, 4); this.black = this.hud(tex(b), 3000); this.black.material.opacity = 0;
+    const b = mkc(4, 4); b.getContext('2d').fillStyle = '#000'; b.getContext('2d').fillRect(0, 0, 4, 4); this.black = this.hud(tex(b), 3000); this.black.material.opacity = 0; this.black.visible = false;
   }
   hud(t, order) { const d = 1, h = 2 * d * HALF / DIST, m = new THREE.Mesh(new THREE.PlaneGeometry(h * 16 / 9 * 1.01, h * 1.01), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthTest: false, depthWrite: false })); m.position.z = -d; m.renderOrder = 1e6 + order; const c = new THREE.Group(); c.renderOrder = 1000; c.add(m); this.camera.add(c); return m; }
-  reset() { this.light(); this.siren(0); this.cam(0, 0, 1); this.black.material.opacity = 0; this.vig.material.opacity = 1; }
+  reset() { this.light(); this.siren(0); this.cam(0, 0, 1); this.fade(0); this.vig.material.opacity = 1; }
   light({ amb = '#dfe4ff', ambI = 1.75, key = '#fff0d8', keyI = 1.95, dir = [-.45, .6, 1] } = {}) { this.amb.color.set(amb); this.amb.intensity = ambI; this.key.color.set(key); this.key.intensity = keyI; this.dir = dir; }
   siren(k, t = 0, x = -7, y = 1) { const p = (Math.sin(t * 9) + 1) / 2; this.red.intensity = k * 26 * Math.pow(p, 3); this.blue.intensity = k * 34 * Math.pow(1 - p, 3); this.red.position.set(x, y, 5); this.blue.position.set(x + 1.5, y, 5); }
   cam(x, y, zoom = 1, roll = 0) {
@@ -24,6 +24,6 @@ export class Stage {
   }
   /** calidad 0..3: resolucion y sombras */
   calidad(q) { const [h, s] = [[540, 0], [720, 1024], [900, 1024], [1080, 2048]][q]; this.r.setSize(Math.round(h * 16 / 9), h, false); const k = this.key; k.castShadow = !!s; if (s && k.shadow.mapSize.x != s) { k.shadow.mapSize.set(s, s); k.shadow.map?.dispose(); k.shadow.map = null; } }
-  fade(k) { this.black.material.opacity = clamp(k); }
+  fade(k) { this.black.material.opacity = clamp(k); this.black.visible = k > 0; }
   render() { this.r.render(this.scene, this.camera); }
 }

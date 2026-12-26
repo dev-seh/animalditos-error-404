@@ -1,5 +1,5 @@
 // f05:0,3,6 = escena final del 05 a los 0, 3 y 6 segundos (f05b con Briz adelante, f05c de a dos)
-// node tests/fotos.mjs 01:20,60 02:30 c03:1.5,6   fotos de niveles jugados por el bot (c = cinematica; s al final = con faso gigante). Mide costo del dibujo.
+// node tests/fotos.mjs 01:20,60 02:30 c03:1.5,6   fotos de niveles jugados por el bot (c = cinematica; s al final = con la doble seda). Mide costo del dibujo.
 import { chromium } from 'playwright-core'; import fs from 'fs'; import { crear } from '../servidor.mjs';
 const srv = crear(['tests/']); await new Promise((r) => srv.listen(0, '127.0.0.1', r)); const dir = '.cache/fotos'; fs.mkdirSync(dir, { recursive: true });
 const br = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu', '--autoplay-policy=no-user-gesture-required'] }), p = await br.newPage({ viewport: { width: 960, height: 540 } }); let mal = 0; const vistos = new Set();

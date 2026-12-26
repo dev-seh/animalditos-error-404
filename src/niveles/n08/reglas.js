@@ -6,9 +6,9 @@ export class Ronda extends Pelea {
   extraArmar() { this.tiene = 0; this.desdeK = this.g.k(this.t); this.pase = null; this.pat = []; this.fuerte = true; }
   get tiempoPorro() { return this.g.k(this.t) - this.desdeK; }
   fuerza(q) { const k = this.tiempoPorro; if (this.coop && this.turno != this.tiene) return super.fuerza(q); return super.fuerza(q) * (k < 8 ? 1.35 : .8); }
-  estilo(q, n) { return q ? `BRIZ: bocanada larga que barre (${n.A})` : `SEH: bolitas de humo rápidas (${n.A})`; }
+  estilo(q, n) { return q ? `BRIZ: golpes largos que barren (${n.A})` : `SEH: piñas y patadas rápidas (${n.A})`; }
   /** aca cambiar de personaje es pasar el porro */
-  cambiar() { if (this.coop) return super.cambiar(); if (this.fin || this.enSuper || this.pase) return false; this.soplar(this.t); return true; }
+  cambiar() { if (this.coop) return super.cambiar(); if (this.fin || this.enSuper || this.pase || this.j.esp) return false; this.soplar(this.t); return true; }
   /** de a dos el porro va de mano en mano; el que no lo tiene usa su B de siempre */
   pasar(t) { if (this.pase) return; const q = this.juicio(t), { j, b } = this, f = this.tiempoPorro > 2; this.pase = { t: this.t }; this.tiene ^= 1; this.desdeK = this.g.k(this.t); if (q && f) { this.acierto(q); for (const e of this.mal) if (!e.muerto && Math.hypot(e.x - b.x, e.y - b.y) < 2.2) this.herir(e, q == 'perfecto' ? 2 : 1.2, q, 'pase'); } else this.racha = 0; this.emitir('pase', { q: q && f ? q : null, x: b.x, y: b.y }); }
   soplar(t) { if (this.coop) return this.turno == this.tiene ? this.pasar(t) : super.soplar(t); if (this.pase) return; const q = this.juicio(t), { j, b } = this; this.pase = { t: this.t, x: j.x, y: j.y }; const x = b.x, y = b.y; b.x = j.x; b.y = j.y; j.x = x; j.y = y; j.vx = j.vy = 0; this.quien ^= 1; this.cambioT = this.t; j.combo = 0; const f = this.tiempoPorro > 2; this.desdeK = this.g.k(this.t); if (q && f) { this.acierto(q); this.emitir('pase', { q, x, y }); for (const e of this.mal) if (!e.muerto && Math.hypot(e.x - x, e.y - y) < 2.2) this.herir(e, q == 'perfecto' ? 2 : 1.2, q, 'pase'); } else this.emitir('pase', { x, y }); }
@@ -16,4 +16,4 @@ export class Ronda extends Pelea {
   especial(x, k) { if (x == 'f') { const f = FILAS.reduce((m, y, i) => Math.abs(y - this.j.y) < Math.abs(FILAS[m] - this.j.y) ? i : m, 0); this.pat.push({ t: this.g.t(k), f, d: k % 8 < 4 ? 1 : -1, nace: this.t }); this.emitir('aviso', { t0: this.g.t(k) }); } }
 }
 export const crear = (g, o) => new Ronda(g, SEC, o);
-export const ayuda = (s, n) => s.t < s.tc(4) ? `${n.A}: tirar humo. El que tiene el porro pega más` : s.t < s.tc(9) || s.tiempoPorro > 9 ? `${n.B} en el pulso: ¡pasalo!` : s.fase == 2 && s.t < s.tc(37) ? 'Patrullero: cambiá de fila' : '';
+export const ayuda = (s, n) => s.t < s.tc(4) ? `${n.A}: pegar, en ritmo se encadena. El que tiene el porro pega más` : s.t < s.tc(9) || s.tiempoPorro > 9 ? `${n.B} en el pulso: ¡pasalo!` : s.fase == 2 && s.t < s.tc(37) ? 'Patrullero: cambiá de fila' : '';

@@ -28,32 +28,43 @@ Se cambia en cualquier momento en 01, 03, 05, 06, 08, 09, 10, 12, 14, 15 y 17. E
 
 | | Seh | Briz |
 |---|---|---|
-| A | bolitas de humo rápidas a uno solo; a la cuarta, fogonazo | bocanada lenta y larga que barre a varios; a la tercera, molinete para los dos lados |
+| A, en ritmo | jab, cruzado, patada y gancho que levanta | revés, patadón y molinete para los dos lados |
 | B | bola grande de humo que va lejos | nube que queda, lastima en cada pulso y frena |
-| 03 | pisotón alrededor | bocanada para adelante, llega a los helicópteros |
+| A + B, con 40 de humo | **BAJÓN:** le da una seca en el aire, cae en el pulso y larga todo el humo: tumba a los de alrededor y queda una nube que lastima | **ARREBATO:** cuatro bocanadas en la cara, de un enemigo a otro; la última es una humareda para todos los de adelante |
+| A + B, con 100 de humo | DOBLE SEDA | DOBLE SEDA |
+| 03 | pisotón alrededor | barrida para adelante, llega a los helicópteros |
 | 05 | abanico de cartas, nube que dura | encomienda que atraviesa, nube más grande y corta |
 | 06 | B es el giro con la virulana | B es la nube |
-| 17 | bolitas en serie, bola rápida | bocanada larga y pesada, nube que se come los casquillos |
 
 En 09, 10 y 14 no hay pelea: cambia quién va adelante. En 02, 04, 07, 11, 13, 16, 18 y 19 juegan los dos a la vez y no hay botón.
 
-## El 01 se pelea sin compás
+## Pelear en ritmo
 
-Ovejas y lobos, como dice la letra. No hay aro: se pega cuando uno quiere y todos los golpes valen.
+Vale para 01, 03, 06, 08, 12, 15 y 17. Los puntos arriba de la cabeza son el combo: el que sigue late con el tema y se pone verde cuando hay que pegar.
 
-- **Oveja y carnero:** la lana frena las bolitas. La bola grande, la nube o una contra los esquila.
+- **En ritmo** el golpe es más fuerte y encadena con el siguiente, hasta el remate.
+- **Fuera de ritmo** pega igual, pero flojo, y el combo vuelve a empezar. Apretar sin parar tampoco encadena.
+- Los golpes, el especial y sus números están en `src/nucleo/golpes.js`; las poses, en `src/motor/combate.js`.
+
+El 01 (`src/nucleo/suelta.js`) suma ovejas y lobos con reglas propias:
+
+- **Oveja y carnero:** la lana frena los golpes comunes. La bola grande, la nube o una contra los esquila.
 - **Lobo:** se agazapa y salta. En el estribillo se esconde atrás de la oveja y atacan juntos.
 - **Contra:** el malo amaga (signo rojo) y cuando se tira aparece el botón A: pegarle ahí lo corta y duele más. También se puede esquivar corriéndose.
-- **Aire:** cada bocanada gasta (barra arriba de la cabeza). Si se vacía, un segundo de tos. Seh y Briz tienen pulmones separados.
-- **Rango:** sale de los ataques parados o esquivados contra los recibidos.
+- **Aire:** pegar fuera de ritmo gasta (barra arriba de la cabeza); en ritmo, no. Si se vacía, un segundo de tos. Seh y Briz tienen pulmones separados.
 
-El modo está en `src/nucleo/suelta.js`. Para pasar otra pelea a este sistema, su clase tiene que extender `PeleaSuelta` en vez de `Pelea`.
+## En el celu y rendimiento
+
+- **Pantalla completa:** botón arriba a la derecha en el inicio y en la pausa. En Android además acuesta la pantalla. En iPhone no aparece si el navegador no lo permite. Salir de pantalla completa pausa el juego.
+- El celu arranca en 720 líneas y con texturas más chicas (`topeTexturas` en `src/main.js`); si no llega, baja solo a 540.
+- Un papel nuevo se crea siempre con `plane` o `card` de `src/motor/lib.js`: llevan `forceSinglePass`, sin eso three dibuja todo dos veces.
 
 ## Cuándo tocar
 
 
 - **Botón con aro:** el aro, del color del botón, se cierra y llega al blanco justo cuando hay que tocar. Ahí se pone verde y el botón crece. Si se pone rojo, ya te pasaste. La nota que sigue se ve entera; las otras, tenues.
-- **Aro del piso (peleas menos el 01, 05, 14 y 17):** es el pulso. Pegá cuando el de afuera llega al de adentro y se pone verde.
+- **Puntos arriba de la cabeza (peleas):** el que late es el próximo golpe. Verde: pegá.
+- **Aro del piso (solo 05 y 14):** es el pulso. Tocá cuando el de afuera llega al de adentro y se pone verde.
 - **Aro rojo que se cierra:** no se toca, se esquiva.
 - **Márgenes:** PERFECTO hasta 65 ms para cada lado. BIEN hasta 150 ms en las notas y 130 ms al pegar libre. El modo tranqui los agranda un 40 % (35 % en el 17).
 - **Apretar temprano** (hasta 100 ms antes del margen) corta la racha pero no quema la nota. La segunda vez en la misma nota, sí.
@@ -65,12 +76,13 @@ Los márgenes están en `src/nucleo/ritmo.js` (`VENTANA`), el juicio de las nota
 
 | Qué | Archivo |
 |---|---|
-| Diálogos y escenas entre temas | `src/cine/guion.js` |
+| **Diálogos** | `DIALOGOS.txt` (las instrucciones están arriba; manda sobre los textos de `guion.js`) |
+| Movimientos y escenas entre temas | `src/cine/guion.js` |
 | Escena final de cada nivel | `src/cine/finales.js` (el formato está explicado en `src/motor/final.js`) |
 | Cuándo corta el nivel y empieza el final | `src/nucleo/final.js` |
 | Créditos y links para escuchar | `src/cine/creditos.js` (los links vacíos no se muestran) |
-| Ataques de Seh y Briz en las peleas | `src/nucleo/pelea.js` |
-| Pelea sin compás del 01: aire, contra, esquive | `src/nucleo/suelta.js` |
+| Combos y ataques especiales | `src/nucleo/golpes.js` (números), `src/nucleo/pelea.js` (reglas), `src/motor/combate.js` (poses) |
+| Lo propio del 01: aire, contra, esquive | `src/nucleo/suelta.js` |
 | Orden, títulos y sonidos de los niveles | `src/niveles/indice.js` |
 | Reglas y dificultad de un nivel | `src/niveles/nXX/reglas.js` (`SEC` son las partes, y cada una es un punto de retorno) |
 | Minijuegos del 02: orden, compases y patrones | `src/niveles/n02/reglas.js` (`PLAN` y `JUEGOS`) |
@@ -95,6 +107,9 @@ node tests/fotos.mjs f05:0,3,6         fotos del final de un nivel (f05b con Bri
 node tests/pulso.mjs 02:12 01:16       una nota de cada nivel vista a -2, -1, -0,5 y 0 pulsos y 100 ms tarde
 node tests/flujo.mjs calibrar         calibra tocando 80 ms tarde y revisa que lo mida
 node tests/flujo.mjs menu|celu|disco  recorre el juego de verdad en Chrome
+node tests/golpes.mjs 0 17             hoja con cada golpe de Seh (0) o Briz (1) en un nivel
+node tests/rendimiento.mjs 01,17      cuánto cuesta un cuadro como en un celu
+node tests/igual.mjs guardar|comparar  que una optimización no cambie la imagen
 node tests/flujo.mjs final 12         juega el último tramo de un nivel en tiempo real
 ```
 

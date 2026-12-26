@@ -20,26 +20,34 @@ const NOISE = (() => { // grano + fibras de cartulina, en escala de grises con a
   for (let i = 0; i < 900; i++) { const x = r() * N, y = r() * N, a = r() * 6.28, l = 5 + r() * 16; g.strokeStyle = r() > .5 ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.09)'; g.lineWidth = .7 + r(); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * l * .5 + r() * 4, y + Math.sin(a) * l * .5, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
   return c;
 })();
-export function grain(c, k = 1) { const g = c.getContext('2d'); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = k; g.fillStyle = g.createPattern(NOISE, 'repeat'); g.fillRect(0, 0, c.width, c.height); g.restore(); return c; }
+export function grain(c, k = 1, z = 1) { const g = c.getContext('2d'); g.save(); g.setTransform(z, 0, 0, z, 0, 0); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = k; g.fillStyle = g.createPattern(NOISE, 'repeat'); g.fillRect(0, 0, c.width / z, c.height / z); g.restore(); return c; }
+/** tope de puntos por unidad de las texturas. En el celu se ve a 720 lineas, 80 por unidad: dibujar a 260 solo gasta memoria */
+let tope = 1e9; export const topeTexturas = (n) => tope = n;
 export const tex = (c) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 
+/** lo que esta oculto no recalcula su posicion: al mostrarse se actualiza solo, porque cada objeto rehace su matriz en cada cuadro */
+const mover = THREE.Object3D.prototype.updateMatrixWorld; THREE.Object3D.prototype.updateMatrixWorld = function (f) { if (this.visible) mover.call(this, f); };
+/** los planos del mismo tamaño comparten geometria */
+const planos = new Map(), plano = (w, h) => { const k = w + 'x' + h; let g = planos.get(k); if (!g) planos.set(k, g = new THREE.PlaneGeometry(w, h)); return g; };
 let order = 0;
 export const nextOrder = () => ++order;
 /** plano con textura. lit=recibe luz y sombra, cast=proyecta sombra */
 export function plane(t, w, h, { lit = true, cast = true, opacity = 1, add = false, color = '#fff' } = {}) {
   const M = lit ? THREE.MeshLambertMaterial : THREE.MeshBasicMaterial;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new M({ map: t, color, transparent: true, opacity, alphaTest: cast ? .02 : 0, depthWrite: false, depthTest: false, side: THREE.DoubleSide, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending }));
+  const m = new THREE.Mesh(plano(w, h), new M({ forceSinglePass: true, /* sin esto three dibuja dos veces cada papel */ map: t, color, transparent: true, opacity, alphaTest: cast ? .02 : 0, depthWrite: false, depthTest: false, side: THREE.DoubleSide, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending }));
   m.castShadow = cast; m.receiveShadow = lit; m.renderOrder = nextOrder(); return m;
 }
 /** draw(g) en unidades de mundo, y hacia arriba, dentro de box=[x0,y0,x1,y1] */
-export function drawBox(box, draw, { ppu = PPU, grainK = 1 } = {}) {
-  const [x0, y0, x1, y1] = box, c = mkc((x1 - x0) * ppu, (y1 - y0) * ppu), g = c.getContext('2d');
-  g.scale(ppu, -ppu); g.translate(-x0, -y1); g.lineJoin = g.lineCap = 'round'; draw(g); return grainK ? grain(c, grainK) : c;
+export function drawBox(box, draw, { ppu: p0 = PPU, grainK = 1 } = {}) {
+  const [x0, y0, x1, y1] = box, ppu = Math.min(p0, x1 - x0 > 15 ? tope * .75 : tope), c = mkc((x1 - x0) * ppu, (y1 - y0) * ppu), g = c.getContext('2d');
+  g.scale(ppu, -ppu); g.translate(-x0, -y1); g.lineJoin = g.lineCap = 'round'; draw(g); return grainK ? grain(c, grainK, ppu / p0) : c;
 }
-const cache = new Map();
+const cache = new Map(), usado = new Map(); let vuelta = 0;
 /** olvida lo guardado cuyo nombre empieza asi */
 export const olvidar = (pre) => { for (const [k, v] of cache) if (k.startsWith(pre)) { v?.dispose?.(); cache.delete(k); } };
-export const memo = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
+/** al cambiar de nivel suelta los dibujos que no se usaron ni en este ni en el anterior; si vuelven a hacer falta se dibujan de nuevo */
+export const barrer = () => { vuelta++; for (const [k, v] of cache) if (usado.get(k) < vuelta - 1) { v?.dispose?.(); cache.delete(k); usado.delete(k); } };
+export const memo = (k, f) => { usado.set(k, vuelta); if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
 /** objeto suelto de papel, centrado en el centro de su caja */
 export function card(key, box, draw, o = {}) { const t = memo('card:' + key, () => tex(drawBox(box, draw, o))); return plane(t, box[2] - box[0], box[3] - box[1], o); }
 

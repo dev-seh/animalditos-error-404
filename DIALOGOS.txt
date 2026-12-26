@@ -1,0 +1,285 @@
+# DIÁLOGOS DE ANIMALDITOS: ERROR 404
+#
+# Cambiá lo que va después de los dos puntos, guardá y recargá el juego (npm run jugar).
+#
+#   Cambiar     BRIZ: el texto nuevo
+#   Borrar      BRIZ:                 (dejá el nombre y los dos puntos, sin texto)
+#   Agregar     + SEH: una línea más  (un + adelante, debajo de la línea que va antes)
+#   Quién habla se cambia poniendo otro nombre de la lista.
+#
+# Hasta 94 letras por línea. No borres los renglones con == ni con --.
+# Los que empiezan con # son notas y no se ven en el juego.
+# Si algo está mal, el juego avisa arriba qué renglón es y usa el texto viejo de esa escena.
+#
+# Nombres: SEH, BRIZ, INSPECTOR COBANI, RAMÍREZ, EL GALLO, DR. PEPA, EL ZORRO, RATI, CAZADOR, CABO LECHÓN, AGENTE K-9, EL FINADO, PALOMA, DON CABRA, TÍA LANA, TÍA CUCA, LA TELE
+
+
+== 01 == ANTES DEL 01 TEMPORADA DE CAZA
+
+-- escena 1
+BRIZ: Bueno, ahora sí. Una partida y a dormir.
+SEH: Son las cuatro y veinte.
+BRIZ: ¿De la tarde?
+SEH: No sé. Dice ERROR 404.
+BRIZ: Soplá el cartucho.
+SEH: Ya lo soplé. Se rió.
+
+-- escena 2
+BRIZ: Che, ¿este hongo venía con la pizza?
+SEH: La pizza era de jamón.
+BRIZ: ...
+SEH: Mitad y mitad.
+
+-- escena 3
+LA TELE: INSERTE JUGADORES PARA CONTINUAR.
+BRIZ: ¡La tele chupa! ¡LA TELE CHUPA!
+
+-- escena 4
+BRIZ: Loco. Soy de papel.
+SEH: Yo tengo mejor definición que antes.
+INSPECTOR COBANI: ¡QUIETOS! ¿Qué clase de animales son?
+SEH: Personas.
+RAMÍREZ: ¡Humanos, jefe! ¡Sin papeles!
+BRIZ: Papeles tenemos. Sedas, ¿sirven?
+INSPECTOR COBANI: Encima, falopa de contrabando. ¡Se abre la TEMPORADA DE CAZA!
+RAMÍREZ: ¿Y quién los corre, jefe?
+INSPECTOR COBANI: Las ovejas y los lobos. Ya les pagué a los dos.
+
+
+== 02 == ANTES DEL 02 N.D.S.
+
+-- escena 1
+BRIZ: ¿Viste que el lobo y la oveja andaban de socios?
+SEH: Con plata de por medio se amiga cualquiera.
+BRIZ: Mirá, una consolita tirada.
+SEH: ¿Adentro de la consola hay otra consola?
+SEH: Dice N.D.S. ¿Qué es, la marca?
+BRIZ: Números de suerte. Doble pantalla: una para vos, otra para mí.
+SEH: ¿Y quién maneja?
+BRIZ: Alguien que tiene dos botones y mucha fe.
+
+
+== 03 == ANTES DEL 03 GALLETITA TROPICANA
+
+-- escena 1
+TÍA LANA: ¡Galletitas tropicanas! ¡Sin TACC y sin culpa!
+BRIZ: ¿Cuánto pega?
+TÍA LANA: Se come un cuartito y se espera una hora.
+SEH: Me comí tres.
+TÍA LANA: ¿Tres cuartitos?
+SEH: Tres bandejas.
+BRIZ: Che... ¿los edificios son más chicos o yo estoy más alto?
+
+
+== 04 == ANTES DEL 04 Q ESTÁ BIEN Q ESTÁ MAL
+
+-- escena 1
+CABO LECHÓN: Alto. Control de rutina. ¿Nombre?
+SEH: Uno coma ochenta. Ya se me pasó.
+CABO LECHÓN: ¿Llevan algo que declarar?
+BRIZ: Hambre.
+RAMÍREZ: Abran la mochila. Lo que está bien, a la derecha.
+RAMÍREZ: Lo que está mal... ustedes sabrán.
+SEH: (Q está bien, Q está mal. Fácil.)
+BRIZ: (¿Y el patito?)
+SEH: (El patito es de los nuestros.)
+
+
+== 05 == ANTES DEL 05 POSTDATA
+
+-- escena 1
+SEH: Zafamos. ¿Y ahora cómo salimos del jueguito?
+BRIZ: Mandemos una carta. "Querida gente de afuera: desenchufen."
+PALOMA: Correo argentino, currucucú.
+SEH: ¿Tarda mucho?
+PALOMA: Si voy sola, sí. Si se suben, tienen que defender la carga.
+BRIZ: ¿Defenderla de qué?
+PALOMA: Buitres, drones y un chancho inflable.
+BRIZ: Ponele posdata: "traigan algo dulce".
+
+
+== 06 == ANTES DEL 06 ANTIVIRULANA
+
+-- escena 1
+BRIZ: La paloma nos dejó en cualquiera.
+SEH: Esto es la placa madre. Tenemos que resetear de acá.
+BRIZ: ¿Y esos bichitos?
+SEH: Virus. Nos metió el antivirus la yuta.
+BRIZ: Le pegué a uno y ahora son dos.
+SEH: Le pegaste mal. A estos se les pega EN EL PULSO.
+BRIZ: Tengo una virulana. De cuando lavaba los platos.
+SEH: ¿Vos lavabas los platos?
+
+
+== 07 == ANTES DEL 07 DR. PEPA
+
+-- escena 1
+DR. PEPA: Pasen, pasen. ¿Quién sigue?
+BRIZ: Doctora, vemos animales que hablan.
+DR. PEPA: Yo soy una chancha, mi amor.
+BRIZ: Ah. Está avanzado.
+DR. PEPA: Les receto un paseo en bicicleta. Diecinueve de abril, cuatro y veinte.
+SEH: ¿Y eso cura?
+DR. PEPA: No, pero la vista es hermosa. Síganme y hagan lo mismo que yo.
+SEH: ¿La loma respira o soy yo?
+
+
+== 08 == ANTES DEL 08 ALTO RANCIO
+
+-- escena 1
+EL GALLO: Ustedes son los humanos. Yo soy el Gallo. Acá la ronda es sagrada.
+SEH: Reglas de la ronda.
+EL GALLO: Una: el que lo tiene, manda.
+EL GALLO: Dos: no se duerme nadie con el micrófono.
+BRIZ: ¿Y tres?
+EL GALLO: Tres: si cae la cana, se defiende la ronda.
+SEH: ¿Eso que se escucha?
+EL GALLO: La regla tres.
+
+
+== 09 == ANTES DEL 09 GLORIA
+
+-- escena 1
+EL GALLO: Para salir de este mundo hay que hacer ruido del lado de acá.
+BRIZ: ¿Un recital?
+EL GALLO: Un recital. Si la gente canta, la tele se despierta.
+SEH: ¿Y si no canta nadie?
+EL GALLO: Tomates. Mucho tomate.
+BRIZ: Tocamos en lugares peores.
+EL GALLO: Yo tiro la frase, ustedes la repiten. ¡A la gloria!
+
+
+== 10 == ANTES DEL 10 PIU AVANTI
+
+-- escena 1
+BRIZ: ¡Pidieron otra! ¡Nos aman!
+INSPECTOR COBANI: ¡Se terminó la función, humanos!
+EL GALLO: ¡Por los techos! ¡Avanti!
+SEH: ¿Avanti cuánto?
+EL GALLO: ¡Più avanti! ¡No te des por vencido, ni aun vencido!
+
+
+== 11 == ANTES DEL 11 MODO ZEN-CILLO
+
+-- escena 1
+BRIZ: Corrimos re bien. ¿Dónde seguimos?
+SEH: No hay más techo.
+AGENTE K-9: Guau. Quedan detenidos. Guau.
+
+-- escena 2
+BRIZ: Presos en un jueguito. Mi vieja no me lo va a creer.
+SEH: Tranquilo. Respirá.
+BRIZ: ¡¿CÓMO QUERÉS QUE RESPIRE?!
+SEH: Para adentro... y para afuera. Modo zen-cillo.
+BRIZ: Che, Seh. Estamos flotando.
+SEH: Shhh. No le digas nada al cuerpo.
+
+
+== 12 == ANTES DEL 12 LA COSA VERDE SECA
+
+-- escena 1
+EL GALLO: ¡Salieron por meditación! Muy pocos vuelven de ahí.
+BRIZ: ¿Qué es este lugar?
+EL GALLO: La cooperativa. La cosa verde. Pero hay que secarla, y vienen a allanar.
+SEH: ¿Quién viene?
+EL GALLO: Primero las polillas. Después los de siempre.
+EL GALLO: Cuando brilla, se cosecha. Ni antes ni después.
+BRIZ: Mi primer trabajo en blanco. Digo, en verde.
+
+
+== 13 == ANTES DEL 13 EL QUE ADIVINA
+
+-- escena 1
+EL ZORRO: ¡Pasen y pierdan! Digo, y vean.
+SEH: Buscamos la salida del mundo.
+EL ZORRO: Yo sé dónde está. Y se lo cuento al que adivina.
+BRIZ: ¿Adivina qué?
+EL ZORRO: Tres vasos, una tuca. ¿En cuál está?
+SEH: ¿Y vos cuándo hacés trampa?
+EL ZORRO: ¿Yo? Nunca.
+BRIZ: Guiñó. ¿Vieron que guiñó?
+
+
+== 14 == ANTES DEL 14 ALHAJAS
+
+-- escena 1
+EL ZORRO: Está bien. Hay un lowrider. Con ese auto se rompe la pantalla.
+SEH: ¿Y la llave?
+EL ZORRO: Cuelga de una cadena de oro. En la joyería del comisario.
+BRIZ: ¿Tiene alarma?
+EL ZORRO: Láseres. Pero prenden y apagan con el ritmo, como todo acá.
+SEH: Nosotros no somos chorros.
+BRIZ: Es un préstamo. Con alhajas de garantía.
+
+
+== 15 == ANTES DEL 15 EL VELÓN
+
+-- escena 1
+BRIZ: ¡Tenemos la llave! Escondámonos acá, que hay gente.
+TÍA LANA: Mi más sentido pésame. ¿Ustedes eran de la familia?
+SEH: Primos. Lejanos. De otra especie.
+TÍA CUCA: Era tan bueno. Siempre haciéndose el muerto.
+BRIZ: Che. El muerto me guiñó.
+SEH: ¿Por qué todos nos guiñan hoy?
+BRIZ: ¿Quién apagó la luz?
+
+
+== 16 == ANTES DEL 16 1MG
+
+-- escena 1
+BRIZ: No doy más. Me habló un muerto. ME DEBÍA PLATA.
+DR. PEPA: Tranquilo. Un miligramo y a la camita.
+SEH: ¿Cuánto es un miligramo?
+DR. PEPA: Mil micro.
+SEH: ¿MICRO? ¿O microjuegos?
+DR. PEPA: Ups. Leí mal la etiqueta. Hagan lo que diga el cartel.
+
+
+== 17 == ANTES DEL 17 INSPECTOR COBANI
+
+-- escena 1
+EL GALLO: Volvieron. Hablaron dormidos cuatro minutos.
+BRIZ: ¿Qué dijimos?
+EL GALLO: "Permiso, ¿acá se baja para Animalandia?"
+SEH: Tenemos la llave. ¿Y el auto?
+EL GALLO: En la plaza. Al lado de Cobani.
+BRIZ: ¿Al lado, al lado?
+EL GALLO: Está sentado arriba del capó.
+SEH: Bueno. Prendé uno. Vamos a hablar con el inspector.
+
+
+== 18 == ANTES DEL 18 LOWRIDER
+
+-- escena 1
+SEH: Cobani voló. Mirá qué joya, Briz.
+BRIZ: Me falta mi lowrider. Y ahora no me falta.
+RAMÍREZ: ¡Alto! ¡El inspector cayó arriba de otro patrullero y está FURIOSO!
+SEH: ¿Sabés manejar uno de estos?
+BRIZ: Tiene dos botones. Uno levanta adelante y el otro atrás.
+SEH: ¿Y el freno?
+BRIZ: No vino.
+
+
+== 19 == ANTES DEL 19 EL TIEMPO PASA
+
+-- escena 1
+LA TELE: ¿SEGURO QUE DESEA SALIR?
+LA TELE: LOS CAMBIOS NO GUARDADOS SE VAN A EXTRAÑAR.
+
+-- escena 2
+BRIZ: ¿Salimos?
+SEH: Es el bosque del principio. Pero sin tiros.
+BRIZ: Entonces volvamos caminando.
+SEH: Sin apuro. El tiempo pasa.
+
+
+== fin == FINAL DEL DISCO
+
+-- escena 1
+SEH: ...¿Briz?
+BRIZ: Soñé que me perseguía un chancho.
+SEH: Yo soñé lo mismo. Tenía bigote.
+BRIZ: El timbre. Las cuatro y veinte.
+INSPECTOR COBANI: Delivery. ¿Quién pidió dos patys?
+INSPECTOR COBANI: ...¿Los conozco de algún lado?
+SEH: No. Pero quedate con el vuelto.

@@ -9,11 +9,15 @@ export class Cine extends Vista {
   }
   get e() { return this.sim.guion[this.i]; }
   escena(i) { this.i = i; if (i >= this.sim.guion.length) { this.fin = true; this.ui.ocultar(); return; } const e = this.e; this.t0 = this.sim.t; this.est = {}; for (const [k, o] of Object.entries(e.act ?? {})) this.est[k] = { o: { y: -3.9, s: .85, ...o }, x: o.x, y: o.y ?? -3.9, s: o.s ?? .85, r: o.r ?? 0, vx: 0 }; this.n = -1; this.xc = this.zc = undefined; this.linea(0); }
-  linea(n) { const e = this.e; if (n >= e.l.length) return this.escena(this.i + 1); this.n = n; this.tl = this.sim.t; const [q, s, d] = e.l[n]; this.pit = 0; for (const [k, o] of Object.entries(d ?? {})) if (this.est[k]) Object.assign(this.est[k].o, o); else if (k == 'fx') for (const f of [].concat(o)) this.audio.fx(f); else if (k == 'sac') this.sac(o); if (q) { this.quien = q; this.texto1 = s; this.durL = s.length / 36 + Math.max(1.1, s.length * .032); this.ui.decir(NOMBRE[q] ?? q, '', q); } else { this.quien = null; this.durL = s; this.ui.ocultar(); } }
+  linea(n) { const e = this.e; if (n >= e.l.length) return this.escena(this.i + 1); this.n = n; this.x = 0; const [q, s, d] = e.l[n]; for (const [k, o] of Object.entries(d ?? {})) if (this.est[k]) Object.assign(this.est[k].o, o); else if (k == 'fx') for (const f of [].concat(o)) this.audio.fx(f); else if (k == 'sac') this.sac(o); if (!q) this.pausa(s); else if (s) this.hablar(q, s); else this.sigue(); }
+  hablar(q, s) { this.tl = this.sim.t; this.pit = 0; this.quien = q; this.texto1 = s; this.durL = s.length / 36 + Math.max(1.1, s.length * .032); this.ui.decir(NOMBRE[q] ?? q, '', q); }
+  pausa(s) { this.tl = this.sim.t; this.quien = null; this.durL = s; this.ui.ocultar(); }
+  /** primero las lineas agregadas con + en DIALOGOS.txt, despues la que sigue */
+  sigue() { const m = this.e.l[this.n][3]?.[this.x++]; if (!m) this.linea(this.n + 1); else if (m[1]) this.hablar(...m); else this.sigue(); }
   /** A: completa la linea o pasa a la siguiente */
-  seguir() { if (this.fin) return; const u = this.sim.t - this.tl; if (this.quien && u < this.texto1.length / 36) this.tl = this.sim.t - this.texto1.length / 36; else this.linea(this.n + 1); }
+  seguir() { if (this.fin) return; const u = this.sim.t - this.tl; if (this.quien && u < this.texto1.length / 36) this.tl = this.sim.t - this.texto1.length / 36; else this.sigue(); }
   dibujar(t, dt) {
-    this.sim.t = t; if (this.fin) return false; if (t - this.tl > this.durL) { this.linea(this.n + 1); if (this.fin) return false; }
+    this.sim.t = t; if (this.fin) return false; if (t - this.tl > this.durL) { this.sigue(); if (this.fin) return false; }
     this.limpiar(); const e = this.e, u = t - this.tl, te = t - this.t0, l = this.lat; for (const f of this.fijos) f.g.visible = e.f.includes(f.k); if (e.luz) this.stage.light(e.luz); if (e.sirena) this.stage.siren(e.sirena, t, 7, 0); for (const [k, x, y, s = 1, r = 0, c = 28] of e.obj ?? []) this.saca(k, x, y, s, r, c);
     let letra = 0; if (this.quien) { letra = Math.min(this.texto1.length, Math.floor(u * 36)); this.ui.texto(this.texto1.slice(0, letra)); if (letra < this.texto1.length && letra >= this.pit) { this.pit = letra + 3; const [f, ti] = VOZ[this.quien] ?? [200, 'triangle'], c = this.texto1.charCodeAt(letra) || 0; if (c > 64) this.audio.tono(f * (1 + (c % 7) * .05), f * (.92 + (c % 5) * .05), .06, ti == 'square' ? .06 : .13, ti); } }
     const habla = this.quien && letra < this.texto1.length; let cab = null;

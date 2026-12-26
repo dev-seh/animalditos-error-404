@@ -14,3 +14,4 @@ tools/
 !/node_modules/three/build/
 /node_modules/three/build/*
 !/node_modules/three/build/three.module.js
+!/node_modules/three/build/three.module.min.js

@@ -59,13 +59,14 @@ export class Puppet extends THREE.Group {
   }
   setMouth(v) { this.v = v; if (this.mouth) { this.mouth.material.map = mouthTex(v, this.def.face.teeth); } if (this.beak) { this.beak.rotation.z = -OPEN[v] * .5; this.beakIn.scale.y = Math.max(.02, OPEN[v]); this.beakIn.visible = OPEN[v] > .05; } }
   abrePico(k) { this.beak.rotation.z = -k * .62; this.beakIn.scale.y = Math.max(.02, k * 1.15); this.beakIn.visible = k > .05; }
-  /** pose({x,y,s,r,flip,head,torso,aL,aR,lL,lR,dy, lid, look:[x,y], brow, sentado}) sentado: piernas de frente, colgando (solo Seh y Briz) */
+  /** pose({x,y,s,r,flip,head,torso,aL,aR,lL,lR,dy, lid, look:[x,y], brow, sentado}) sentado: piernas de frente, colgando (solo Seh y Briz). eR, eL, eP: tamaño de brazos y pierna al pegar; pxL, frenteL: brazo izquierdo corrido y por delante */
   pose(o = {}) {
-    const { x = 0, y = 0, z = 0, s = 1, r = 0, flip = false, head = 0, headY = 0, torso = 0, aL = 0, aR = 0, lL = 0, lR = 0, lid = 0, look = [0, 0], brow = 0, browY = 0, sy = 1, gafas = 0, sentado = 0 } = o, J = this.j;
+    const { x = 0, y = 0, z = 0, s = 1, r = 0, flip = false, head = 0, headY = 0, torso = 0, aL = 0, aR = 0, lL = 0, lR = 0, lid = 0, look = [0, 0], brow = 0, browY = 0, sy = 1, gafas = 0, sentado = 0, eR = 1, eL = 1, eP = 1, pxL = 0, frenteL = 0 } = o, J = this.j;
     this.position.set(x, y, z); this.rotation.z = r; this.scale.set(flip ? -s : s, s * sy, s); if (this.estampa) this.estampa.scale.x = flip ? -1 : 1; // el texto nunca queda espejado
     if (J.torso) J.torso.rotation.z = torso; if (J.head) { J.head.rotation.z = head; J.head.position.y = J.head.userData.rest.y + headY; }
     for (const [k, v] of [['armL', aL], ['armR', aR], ['legL', lL], ['legR', lR]]) if (J[k]) J[k].rotation.z = v;
-    if (J.sitL) { J.legL.visible = J.legR.visible = !sentado; J.sitL.visible = J.sitR.visible = !!sentado; const m = J.armL.userData.mesh; m.userData.ro ??= m.renderOrder; m.renderOrder = sentado ? J.armR.userData.mesh.renderOrder - .5 : m.userData.ro; }
+    for (const [k, v] of [['armR', eR], ['armL', eL], ['legR', eP]]) J[k]?.scale.set(v, v, 1); if (J.armL) { const a = J.armL, m = a.userData.mesh; a.position.x = a.userData.rest.x + pxL; m.userData.ro ??= m.renderOrder; m.renderOrder = frenteL || sentado && J.sitL ? J.armR.userData.mesh.renderOrder - .5 : m.userData.ro; }
+    if (J.sitL) { J.legL.visible = J.legR.visible = !sentado; J.sitL.visible = J.sitR.visible = !!sentado; }
     this.eyes?.forEach((e) => { e.p.position.x = e.x + look[0] * e.r * .55; e.p.position.y = e.y + look[1] * e.r * .55; e.l.visible = lid > .02; e.l.scale.y = clamp(lid, .05, 1); e.l.position.y = e.y + e.r * (1 - clamp(lid)) * 1.02; });
     if (this.gafas) { this.gafas.position.y = this.gafas.userData.y + gafas; this.gafas.rotation.z = gafas ? .1 : 0; }
     if (this.mano) { const l = this.def.mano.limb; this.mano.rotation.z = -((l == 'armL' ? aL : aR) + torso); } // la taza queda derecha
