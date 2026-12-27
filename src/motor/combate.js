@@ -35,9 +35,14 @@ export const punos = (p, a) => { p.punos[0].visible = !!a && (a.p.eR ?? 1) > 1.0
 // estelas: [forma, x, y, tamaño, giro], en medidas del muñeco
 const ESTELA = { jab: ['raya', 1.5, 1.9, 1, 0], cruzado: ['raya', 1.8, 1.85, 1.35, -.05], patada: ['media', 1.1, 1.3, 1, -.15], gancho: ['media', .9, 2.7, 1.5, .75], reves: ['media', 1, 2.2, 1.6, .1], codazo: ['media', 1.3, 1.9, 1.35, -.15], patadon: ['raya', 2.1, 1.6, 1.9, .06], barrida: ['raya', 1.7, .5, 1.3, 0], voladora: ['media', 1.2, 1.4, 1.2, -.3] };
 const L = { lit: false, cast: false, grainK: 0 };
-const cuenta = (s, h) => () => card('cuenta' + s, [-.5, -.5, .5, .5], (g) => { P.el(g, 0, 0, .45, .45, '#1a1430'); P.el(g, 0, 0, .385, .385, '#fff'); P.text(g, s, 0, -.02, h, '#1a1430'); }, { ...L, ppu: 150 });
 export const FORMAS = {
-  c1: cuenta('1', .62), c2: cuenta('2', .62), c3: cuenta('3', .62), cYA: cuenta('YA', .44),
+  disco: () => card('disco', [-.55, -.55, .55, .55], (g) => { P.el(g, 0, 0, .5, .5, '#fff'); }, { ...L, ppu: 100 }),
+  mira: () => card('mira', [-.45, -.45, .45, .45], (g) => { g.strokeStyle = '#fff'; g.lineWidth = .08; g.beginPath(); g.arc(0, 0, .34, 0, 7); g.stroke(); }, { ...L, ppu: 130 }),
+  carril: () => card('carril', [-1.3, -.35, 1.3, .35], (g) => { P.rect(g, -1.22, -.29, 2.44, .58, '#fff', .29); }, { ...L, ppu: 100 }),
+  seda: () => card('seda', [-1.25, -.3, 1.25, .3], (g) => { P.rect(g, -1.18, -.2, 2.36, .4, '#fff', .12); }, { ...L, ppu: 100 }),
+  papelito: () => card('papelito', [-1.1, -.2, 1.1, .2], (g) => { P.rect(g, -1.1, -.13, 2.2, .26, '#fff'); }, { ...L, ppu: 100 }),
+  filtro: () => card('filtro', [-.2, -.2, .2, .2], (g) => { P.rect(g, -.17, -.14, .34, .28, '#fff', .04); }, { ...L, ppu: 100 }),
+  raja: () => card('raja', [-.1, -.3, .1, .3], (g) => { P.rect(g, -.035, -.24, .07, .48, '#fff', .03); }, { ...L, ppu: 130 }),
   borde: () => card('borde', [-.6, -.6, .6, .6], (g) => { P.el(g, 0, 0, .52, .52, '#fff'); }, { ...L, ppu: 100 }),
   media: () => card('media', [-1.2, -1.2, 1.2, 1.2], (g) => { g.fillStyle = '#fff'; g.beginPath(); g.arc(-.1, 0, 1.1, -1.25, 1.25); g.arc(-.42, 0, 1.15, 1.08, -1.08, true); g.closePath(); g.fill(); }, { ...L, ppu: 120 }),
   raya: () => card('raya', [-1.2, -.35, 1.2, .35], (g) => { for (const [y, a, h] of [[.2, -.7, .05], [0, -1.1, .09], [-.2, -.5, .05]]) P.poly(g, [[a, y], [1, y + h], [1.15, y], [1, y - h]], '#fff'); }, { ...L, ppu: 120 }),
@@ -60,12 +65,19 @@ export function humoEspecial(j, t, x, y, s, [bx, by], echa) {
 }
 /** el humo del bajon se abre por el piso para los dos lados. u: 0 a 1; r: hasta donde */
 export function derrame(x, y, u, r, echa) { if (u <= 0 || u >= 1) return; const l = out(u) * r; for (let i = 0; i < 16; i++) { const q = .35 + (i >> 2) * .22, d = i % 2 ? 1 : -1; echa(x + d * l * q, y + .3 + (i >> 1) % 2 * .55 * (1 + u) + S(i * 2.4) * .2, (.7 + q * .6) * (1 - u ** 3)); } }
-/** luces de la serie arriba de la cabeza. Las que ya entraron quedan prendidas; la que sigue es grande y cuenta 1 2 3 YA, una semicorchea cada uno: el YA cae en el pulso.
- *  Verde con YA = ahora. El 2 cae en la corchea del medio, que tambien vale: borde verde */
-export function luces(sim, j, x, y, pone) {
-  const n = sim.golpes.length, va = sim.serie(j), { g, t } = sim, k = g.k(t), f = k - Math.floor(k), re = t - (j.remate ?? -9) < .3, s = Math.floor(f * 4 + .5) % 4, ya = !s, mitad = s == 2 && Math.abs(g.error(t, 2)) <= VENTANA.corchea;
-  const X = (i) => x + (i - (n - 1) / 2) * .42 + (re ? 0 : Math.sign(i - va) * .3);
-  for (let i = 0; i < n; i++) if (re || i != va) pone('pip', X(i), y, i < va || re ? .75 : .5, 0, re ? ORO : i < va ? '#ff9a3c' : '#5a5478', 1, 1);
-  if (re) return; const px = X(va), u = (f * 4 + .5) % 1; if (mitad) pone('borde', px, y + .1, 1.12, 0, '#8dff5a', 1, 1);
-  pone(ya ? 'cYA' : 'c' + s, px, y + .1, ya ? 1.2 : 1 + .14 * (1 - u) ** 2, 0, ya ? '#8dff5a' : '#fff6e0', 1, 1);
+/** Indicadores de ritmo para elegir en Opciones: [clave, nombre]. Los tres marcan el pulso y tambien la corchea del medio, que vale igual */
+export const INDICADORES = [['faso', 'Faso'], ['pista', 'Pista'], ['carga', 'Carga']];
+const VERDE = '#8dff5a', CREMA = '#fff6e0', APAGADO = '#5a5478', LARGO = 2.2;
+/** Arriba de la cabeza: cuatro puntos con los golpes de la serie que ya entraron, y el indicador elegido.
+ *  faso: se quema de la punta a la boquilla en un pulso; la marca del medio es la corchea. pista: los pulsos vienen de la derecha y hay que pegar cuando entran en el aro; los chicos son las corcheas. carga: el punto del golpe que sigue se llena hasta el borde */
+export function luces(sim, j, x, y, pone, modo) {
+  const n = sim.golpes.length, va = sim.serie(j), { g, t } = sim, k = g.k(t), f = k - Math.floor(k), re = t - (j.remate ?? -9) < .3, ya = Math.abs(g.error(t)) <= VENTANA.perfecto * sim.holgura, mitad = !ya && Math.abs(g.error(t, 2)) <= VENTANA.perfecto, carga = modo == 'carga', sep = carga ? .62 : .4;
+  for (let i = 0; i < n; i++) { const sig = i == va && !re, px = x + (i - (n - 1) / 2) * sep; if (!carga || !sig) { pone('pip', px, y, i < va || re ? .75 : .55, 0, re ? ORO : i < va ? '#ff9a3c' : sig ? CREMA : APAGADO, 1, 1); continue; }
+    pone('borde', px, y + .04, .86, 0, ya || mitad ? VERDE : '#1a1430', 1, 1); pone('disco', px, y + .04, .74, 0, APAGADO, 1, 1); pone('disco', px, y + .04, .74 * (ya ? 1 : Math.max(.05, f)), 0, ya ? VERDE : CREMA, 1, 1); }
+  if (carga) return; const h = y + (modo == 'pista' ? .62 : .5);
+  if (modo == 'pista') { const x0 = x - .75; pone('carril', x, h, 1, 0, ya ? '#2f5a3a' : '#1a1430', .85, 1);
+    for (let m = Math.ceil(k * 2 - .3); m / 2 - k < 1.45; m++) { const d = m / 2 - k, neg = m % 2 == 0; pone('disco', x0 + d * 1.35, h, neg ? .5 : .24, 0, d < .12 && (ya || mitad) ? VERDE : neg ? CREMA : '#b9a9e0', d > 1.2 ? (1.45 - d) * 4 : 1, 1); }
+    pone('mira', x0, h, ya ? 1.15 : 1, 0, ya || mitad ? VERDE : '#ff9a3c', 1, 1); return; }
+  const x0 = x - LARGO / 2, q = 1 - f; pone('seda', x, h, 1, 0, ya ? VERDE : '#1a1430', ya ? 1 : .8, 1); pone('filtro', x0, h, 1, 0, '#d9a05a', 1, 1); pone('papelito', x0 + LARGO * q / 2, h, 1, 0, '#f3e9d2', 1, Math.max(.02, q));
+  pone('raja', x, h, 1, 0, mitad ? VERDE : '#1a1430', 1, 1); pone('disco', x0 + LARGO * q, h, ya ? .42 : .34 + .05 * S(t * 30), 0, ya || mitad ? VERDE : '#ff6a2c', 1, 1);
 }

@@ -40,7 +40,7 @@ En 09, 10 y 14 no hay pelea: cambia quién va adelante. En 02, 07, 11, 13, 16, 1
 
 ## Pelear en ritmo
 
-Vale para 01, 03, 04, 06, 08, 12, 15 y 17. Los puntos arriba de la cabeza son el combo: el que sigue cuenta 1 2 3 YA (una semicorchea cada uno): el YA, en verde, cae en el pulso. El 2 cae en la corchea y lleva borde verde: ahí también vale.
+Vale para 01, 03, 04, 06, 08, 12, 15 y 17. Los puntos arriba de la cabeza son el combo: naranja los golpes que ya entraron. El ritmo lo marca un indicador que se elige en Opciones, "Indicador de ritmo" (`INDICADORES` y `luces` en `src/motor/combate.js`): **Faso** (se quema en un pulso; verde al llegar a la boquilla), **Pista** (los pulsos entran en un aro) y **Carga** (el punto se llena hasta el borde). En los tres, verde = pegá, y a mitad de camino también vale: es la corchea.
 
 - **En ritmo** el golpe es más fuerte y encadena con el siguiente, hasta el remate.
 - **En negras o en corcheas:** los cuatro golpes se pueden hacer en cuatro negras, en cuatro corcheas o mezclando. Pegados hacen el 75 % del daño (`LIVIANO`), salvo el remate.
@@ -64,7 +64,7 @@ El 01 (`src/nucleo/suelta.js`) suma ovejas y lobos con reglas propias:
 
 
 - **Botón con aro:** el aro, del color del botón, se cierra y llega al blanco justo cuando hay que tocar. Ahí se pone verde y el botón crece. Si se pone rojo, ya te pasaste. La nota que sigue se ve entera; las otras, tenues.
-- **Puntos arriba de la cabeza (peleas):** el grande cuenta 1 2 3 YA hasta el próximo golpe. YA en verde: pegá. Borde verde: vale la corchea.
+- **Puntos arriba de la cabeza (peleas):** el indicador elegido se pone verde cuando hay que pegar, en el pulso y en la corchea del medio.
 - **Aro del piso (solo 05 y 14):** es el pulso. Tocá cuando el de afuera llega al de adentro y se pone verde.
 - **Aro rojo que se cierra:** no se toca, se esquiva.
 - **Márgenes:** PERFECTO hasta 65 ms para cada lado. BIEN hasta 150 ms en las notas y 130 ms al pegar libre (80 ms en la corchea). El modo tranqui los agranda un 40 % (35 % en el 17).
