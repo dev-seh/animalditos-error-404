@@ -1,20 +1,35 @@
-import { Vista } from '../../motor/vista.js'; import { THREE, P, card, clamp, lerp, back, out, twos } from '../../motor/lib.js'; import { letras } from '../../motor/sets.js'; import { capa } from '../../motor/vista.js';
-import { COSAS } from './reglas.js';
-export default class extends Vista {
+import { VistaPelea, en } from '../../motor/vista.js'; import { P, card, clamp, lerp, back, twos } from '../../motor/lib.js'; import { BIEN, MAL } from './reglas.js';
+const S = Math.sin, C = Math.cos, PINTURA = ['#ff5a8a', '#ffd23b', '#4fd0c0', '#8a6bff', '#7fce5e', '#ff8a3c'];
+/** donde pinta cada remate: recorre el muro salteado y despues vuelve a pasar por arriba */
+const lugar = (n) => [-5.9 + (n * 5 % 11) * .92 + S(n * 7) * .25, -.55 + (n * 7 % 3) * .55 + S(n * 3) * .12];
+export default class extends VistaPelea {
   armar() {
-    this.capas([['aduana', 0]]); this.ram = this.pu('ramirez', 10); this.chan = this.pu('chancho', 9); this.seh = this.pu('seh', 40); this.briz = this.pu('briz', 40); for (const k of new Set(Object.values(COSAS).map((c) => c[0]))) this.objs(k, 4, 60, 1.35);
-    const mesa = this.m1 = card('mesaC', [-7.5, -2, 7.5, 1], (g) => { P.poly(g, [[-6.6, .3], [6.6, .3], [7.2, -.5], [-7.2, -.5]], '#8b93a6', .1); P.rect(g, -7.2, -2, 14.4, 1.5, '#4b5163', .04); }, { ppu: 90 }); const G = new THREE.Group(); G.add(mesa); G.position.set(0, -2.9, 0); this.R.add(capa(G, 30));
-    const caja = (k, tx, c) => { const m = card('caja' + k, [-2, -1.4, 2, 1.6], (g) => { P.poly(g, [[-1.6, .5], [1.6, .5], [1.3, -1.2], [-1.3, -1.2]], c, .14); P.el(g, 0, .5, 1.6, .28, '#1a1430'); P.text(g, tx, 0, -.35, .62, '#f3e9d2'); }, { ppu: 110 }), g = new THREE.Group(); g.add(m); this.R.add(capa(g, 50)); return g; }; this.cB = caja('e', 'ESCONDER', '#5a3a7a'); this.cA = caja('m', 'MOSTRAR', '#2f7a4a'); this.cB.position.set(-4.7, -3.0, 0); this.cA.position.set(4.7, -3.0, 0);
-    this.nom = {}; for (const [k, c] of Object.entries(COSAS)) { const l = letras(c[1], .42, { fill: ['#f3e9d2'] }); capa(l, 70); this.R.add(l); this.oc.push(l); this.nom[k] = l; }
+    this.malos = { rata: 7, perro: 6, chancho: 6 }; this.capas([['aduana', 0]]); const L = { lit: false, cast: false };
+    this.muro = en(card('muro04', [-5.6, -1.45, 5.6, 1.45], (g) => { P.rect(g, -5.4, -1.35, 10.8, 2.6, '#a9a7b5', .03); P.rect(g, -5.55, 1.15, 11.1, .22, '#7f7d90', .03); for (let y = 0; y < 5; y++) for (let x = 0; x < 9; x++) P.line(g, [[-5.3 + x * 1.2 + (y % 2) * .6, -1.3 + y * .5], [-5.3 + x * 1.2 + (y % 2) * .6, -.85 + y * .5]], '#9795a6', .03); for (let y = 1; y < 5; y++) P.line(g, [[-5.35, -1.32 + y * .5], [5.35, -1.32 + y * .5]], '#9795a6', .03); }, { ppu: 80 }), 2); this.muro.position.set(-1.4, -.3, 0); this.R.add(this.muro);
+    this.pool('mancha', () => card('mancha', [-1, -.9, 1, .75], (g) => { g.fillStyle = '#fff'; for (const [x, y, r] of [[0, 0, .42], [.35, .15, .27], [-.36, .1, .3], [.1, -.28, .25], [-.15, .33, .24], [.75, .3, .09], [-.78, -.12, .1], [.6, -.34, .08], [-.5, .5, .07]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } P.line(g, [[.12, -.3], [.12, -.78]], '#fff', .1); P.line(g, [[-.24, -.1], [-.24, -.55]], '#fff', .08); }, { ...L, ppu: 90 }), 33, 3);
+    this.ram = this.pu('ramirez', 12); this.chan = this.pu('chancho', 11); super.armar();
+    for (const k of new Set([...BIEN.map((b) => b[0]), ...MAL])) this.objs(k, 2, 125, .95); this.pool('zonaV', () => card('zonaV', [-1.6, -.5, 1.6, .5], (g) => { P.el(g, 0, 0, 1.4, .36, '#5fd04a'); }, { ...L, ppu: 90, opacity: .6 }), 3, 8);
+    this.pool('escudo', () => card('escudo04', [-.7, -1.15, .7, 1.15], (g) => { P.rect(g, -.6, -1.05, 1.2, 2.1, '#1a1f3a', .06); P.rect(g, -.5, -.95, 1, 1.9, '#7fa6d6', .05); P.rect(g, -.36, .25, .72, .45, '#cfe4ff', .04); P.rect(g, -.5, -.3, 1, .4, '#26325e', .03); P.text(g, 'CANA', 0, -.1, .3, '#f3e9d2'); }, { ppu: 120 }), 6, 60); this.pool('grieta', () => card('grieta04', [-.7, -1.15, .7, 1.15], (g) => { P.line(g, [[-.4, .8], [-.05, .3], [-.25, -.05], [.2, -.6]], '#1a1f3a', .06); P.line(g, [[-.05, .3], [.4, .5]], '#1a1f3a', .05); P.line(g, [[-.25, -.05], [-.48, -.35]], '#1a1f3a', .05); }, { ...L, ppu: 120 }), 6, 60);
   }
-  alEvento(e) { if (e.tipo == 'nota') { this.cartel(e.q, 0, 1.4); this.pum(e.a.b == 'A' ? 4.7 : -4.7, -2.3, 3); } if (e.tipo == 'dano') this.sirena = this.sim.t; }
-  dibujar(t, dt) {
-    this.limpiar(); const { sim } = this, { g } = sim, p = g.p, l = this.lat, ale = clamp(1 - (t - (this.sirena ?? -9)) / 1.1), u = sim.ultB && t - sim.ultB.t < .25 ? sim.ultB.b : null; if (ale) this.stage.siren(ale, t, 6, 1);
-    this.ram.visible = this.chan.visible = this.seh.visible = this.briz.visible = true; this.actuar(this.chan, { x: 6.6, y: -2.1, s: .72, flip: true, aR: ale ? 2.5 : .3, mouth: ale ? 'A' : undefined, brow: .35 }); this.actuar(this.ram, { x: 0, y: -2.35 + l * .05, s: .82, aL: -.8 + Math.sin(twos(t) * 3) * .1, aR: ale ? 2.6 : .9, look: [0, -.8], mouth: ale ? 'O' : sim.fase == 3 ? 'E' : undefined, brow: ale ? -.5 : .2, lid: sim.fase == 3 ? .55 : undefined, head: sim.fase == 3 ? Math.sin(twos(t) * 2) * .12 : 0 });
-    this.actuar(this.briz, { x: -7.1, y: -4.6 + l * .05, s: .72, aR: u == 'B' ? 1.7 : .5, mouth: ale ? 'O' : undefined, look: [.8, 0] }); this.actuar(this.seh, { x: 7.2, y: -4.75 + l * .05, s: .74, flip: true, aR: u == 'A' ? 1.7 : .5, mouth: ale ? 'O' : undefined });
-    this.cA.scale.setScalar(1 + (u == 'A' ? .08 : 0)); this.cB.scale.setScalar(1 + (u == 'B' ? .08 : 0)); const ya = this.esYa(this.prox) ? .75 : .6; this.boton('B', -4.7, -1.75, ya); this.boton('A', 4.7, -1.75, ya);
-    const L = sim.act.filter((a) => a.b); let prim = 1; for (const a of L) { const q = (a.t - t) / p; let x = 0, y = -1.55, s = 1, r = 0; if (a.listo && a.th) { const v = clamp((t - a.th) / .28), d = a.b == 'A' ? 1 : -1; x = d * 4.7 * out(v); y = lerp(-1.55, -2.3, v) + Math.sin(v * 3.14) * 1.8; s = 1 - v * .5; r = -d * v * 5; if (v >= 1) continue; } else if (a.listo) { const v = (t - a.tf) * 2; if (v > 1) continue; y += v * 2; r = v * 6; s = 1 - v; } else if (q > .15) { const v = clamp((3.5 - q) / 2.4); x = lerp(-1.4, 0, v) - Math.max(0, q - 1) * 2.0; y = -1.55 + Math.abs(Math.sin(v * 6.28)) * (1 - v) * 1.2; s = .75 + v * .25; }
-      this.saca(COSAS[a.cosa][0], x, y, s, r, 60 + Math.round(10 - q)); if (!a.listo && prim) { prim = 0; const n = this.nom[a.cosa]; n.visible = true; n.position.set(x, y + 1.25, .6); this.aro(x, y, a.t, .95); } }
-    if (sim.enSuper) this.letra('super', 0, 2.2, 1); this.efectos(t, dt); this.camara(t, dt, 0, -.12, 1.0);
+  armarMas() { this.texto('rompe', '¡SIN ESCUDO!', .65, ['#cfe4ff']); this.texto('estaBien', '¡ESTÁ BIEN!', .65, ['#8dff5a']); }
+  alReiniciar() { this.tiro = -9; }
+  antes(t) {
+    const { sim } = this, l = this.lat, d = t - (this.tiro ?? -9), n = sim.mural.length, q = clamp(1 - d / .45); this.muro.visible = true;
+    for (const m of sim.mural.slice(-33)) { const [x, y] = lugar(m.n), o = this.saca('mancha', x, y, .95 * Math.min(1.15, back((t - m.t) / .18)), (m.n % 5 - 2) * .22); if (o) o.m.material.color.set(PINTURA[m.n % 6]); }
+    this.ram.visible = this.chan.visible = true; this.actuar(this.chan, { x: 8.5, y: -2.35 + l * .02, s: .56, flip: true, lid: 1, mouth: S(t * 2) > 0 ? 'O' : undefined, head: .16 + S(t * 2) * .05 }); this.actuar(this.ram, { x: 6.7, y: -2.35 + l * .05, s: .58, flip: true, aR: d < .45 ? lerp(2.7, 1.2, 1 - q) : .5 + S(twos(t) * 2) * .1, aL: -.4, brow: .25, mouth: d < .45 ? 'A' : undefined, look: [clamp((sim.j.x - 6.7) / 8, -1, 1), -.3] });
+    if (sim.fase == 2 || sim.fase == 4) this.stage.siren(.3, t, 7, 1); else this.stage.light({ amb: '#dcd6ff', ambI: 1.75 });
+  }
+  encima(t) {
+    const { sim } = this, p = sim.g.p;
+    for (const o of sim.tira) {
+      const f = clamp((t - o.nace) / (o.t - o.nace)), v = o.ya ? (t - o.ya) / .4 : 0; if (!o.bien && o.ya) continue; if (!o.ya) this.saca(o.bien ? 'zonaV' : 'zona', o.x, o.y, (o.bien ? .7 : .55 + f * .35) + this.lat * .06);
+      if (!o.bien && f < 1) this.saca('bpega', o.x, o.y + 3.5, .3 + f * .25);
+      const queda = o.hasta - t, parpa = o.bien && !o.ya && queda < p * 1.5 && S(t * 22) < -.2, x = f < 1 ? lerp(6, o.x, f) : o.x, y = f < 1 ? lerp(-.6, o.y + .55, f) + S(f * Math.PI) * 3.4 : o.y + .6 + Math.abs(S(t * 4)) * .12 + v * 2.6; if (!parpa) this.saca(o.k, x, y, 1 - v, f < 1 ? -f * 9 : S(t * 3) * .1, f < 1 ? 125 : this.orden(o.y) + 1);
+    }
+    for (const e of sim.mal) if (e.escudo > 0 && !e.muerto) { const m = e.mira, g = t - e.tocado < .15 ? .12 : 0, s = e.tipo == 'chancho' ? .95 : .8, x = e.x + m * (.72 - g), y = e.y + (e.tipo == 'chancho' ? 1.45 : 1.2), r = (e.atk ? .12 : .03) * -m + g * m, n = this.orden(e.y) + 1; this.saca('escudo', x, y, s, r, n); if (e.escudo < 2.4) this.saca('grieta', x, y, s, r, n); }
+  }
+  mas(e) {
+    if (e.tipo == 'revolea') this.tiro = this.sim.t; if (e.tipo == 'escudo') { this.pum(e.x, e.y + 1.4, 2, 0, .35); this.sac(.08); }
+    if (e.tipo == 'rompe') { this.pum(e.x, e.y + 1.4, 8, 0, .8); this.sac(.35); this.cartel('rompe', e.x, e.y + 3.4); } if (e.tipo == 'agarra') this.cartel('estaBien', e.x, e.y + 3.2); if (e.tipo == 'revienta') { this.polvoT = { x: e.x, y: e.y + .2, t: this.sim.t }; this.pum(e.x, e.y + .5, 5); this.sac(.3); }
   }
 }

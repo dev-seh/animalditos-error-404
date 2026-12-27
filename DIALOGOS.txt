@@ -78,8 +78,8 @@ CABO LECHÓN: Alto. Control de rutina. ¿Nombre?
 SEH: Uno coma ochenta. Ya se me pasó.
 CABO LECHÓN: ¿Llevan algo que declarar?
 BRIZ: Hambre.
-RAMÍREZ: Abran la mochila. Lo que está bien, a la derecha.
-RAMÍREZ: Lo que está mal... ustedes sabrán.
+RAMÍREZ: Abran la mochila. Lo que está bien, se lo devuelvo.
+RAMÍREZ: Lo que está mal, también. Pero por la cabeza.
 SEH: (Q está bien, Q está mal. Fácil.)
 BRIZ: (¿Y el patito?)
 SEH: (El patito es de los nuestros.)

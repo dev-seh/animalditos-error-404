@@ -24,7 +24,7 @@ La parte común está en `src/nucleo/dos.js`: las reglas hablan de `this.j` y `c
 
 ## Seh y Briz
 
-Se cambia en cualquier momento en 01, 03, 05, 06, 08, 09, 10, 12, 14, 15 y 17. En el 08 cambiar es pasar el porro.
+Se cambia en cualquier momento en 01, 03, 04, 05, 06, 08, 09, 10, 12, 14, 15 y 17. En el 08 cambiar es pasar el porro.
 
 | | Seh | Briz |
 |---|---|---|
@@ -36,11 +36,11 @@ Se cambia en cualquier momento en 01, 03, 05, 06, 08, 09, 10, 12, 14, 15 y 17. E
 | 05 | abanico de cartas, nube que dura | encomienda que atraviesa, nube más grande y corta |
 | 06 | B es el giro con la virulana | B es la nube |
 
-En 09, 10 y 14 no hay pelea: cambia quién va adelante. En 02, 04, 07, 11, 13, 16, 18 y 19 juegan los dos a la vez y no hay botón.
+En 09, 10 y 14 no hay pelea: cambia quién va adelante. En 02, 07, 11, 13, 16, 18 y 19 juegan los dos a la vez y no hay botón.
 
 ## Pelear en ritmo
 
-Vale para 01, 03, 06, 08, 12, 15 y 17. Los puntos arriba de la cabeza son el combo: el que sigue late con el tema y se pone verde cuando hay que pegar.
+Vale para 01, 03, 04, 06, 08, 12, 15 y 17. Los puntos arriba de la cabeza son el combo: el que sigue late con el tema y se pone verde cuando hay que pegar.
 
 - **En ritmo** el golpe es más fuerte y encadena con el siguiente, hasta el remate.
 - **Fuera de ritmo** pega igual, pero flojo, y el combo vuelve a empezar. Apretar sin parar tampoco encadena.
@@ -77,6 +77,7 @@ Los márgenes están en `src/nucleo/ritmo.js` (`VENTANA`), el juicio de las nota
 | Qué | Archivo |
 |---|---|
 | **Diálogos** | `DIALOGOS.txt` (las instrucciones están arriba; manda sobre los textos de `guion.js`) |
+| Lo que revolea Ramírez y los escudos del 04 | `src/niveles/n04/reglas.js` (`BIEN`, `MAL`, `ESCUDO` y `escudos` en `SEC`) |
 | Movimientos y escenas entre temas | `src/cine/guion.js` |
 | Escena final de cada nivel | `src/cine/finales.js` (el formato está explicado en `src/motor/final.js`) |
 | Cuándo corta el nivel y empieza el final | `src/nucleo/final.js` |

@@ -17,7 +17,7 @@ export const FINALES = {
     pasos: [[.02, { act: { seh: { mouth: 'O', brow: -.3 }, briz: { mouth: 'O', brow: -.3 } }, fx: 'seca' }], [.12, { fx: 'soplo' }], [.3, { fx: 'soplo' }], [.45, { fx: 'sirena', sirena: 1, act: { seh: { flip: true, look: [.8, 0] }, briz: { flip: false, look: [.8, 0] } } }], [.62, { fx: 'aviso2', sac: .5, act: { seh: SUSTO, briz: SUSTO } }]],
     al(f, { u, v, t }) { const n = u < .12 ? 1.35 : u < .3 ? .95 : .62; v.sim.tam = n; for (const k of ['seh', 'briz']) if (f.est[k]) { f.est[k].o.s = v.es * (k == 'seh' ? 1 : .95); f.est[k].o.y = -3.9; } const q = out((u - .42) / .2), m = Math.abs(S(t * 16)) * .04 * (1 - q); for (const [x, d, y] of [[-4.1, -1, -3.1], [4.1, 1, -3.1]]) { const c = f.saca('patrullero', lerp(d * 13, x, q), y + m, .55, 0, 45); if (c) c.scale.x = -d * .55; } } },
   // Ramirez se tienta y los deja pasar
-  '04': { cy: -.12, z: 1, act: { chancho: { lid: 1, mouth: 'Z', aR: .1, head: .15 }, ramirez: { lid: .6, mouth: 'A', brow: 0 } },
+  '04': { quedan: ['mancha'], cy: -.12, z: 1, act: { chancho: { lid: 1, mouth: 'Z', aR: .1, head: .15 }, ramirez: { lid: .6, mouth: 'A', brow: 0 } },
     pasos: [[.1, { act: { ramirez: { aL: -.3, aR: .4, mouth: 'E' } }, fx: 'soplo' }], [.3, { act: { ramirez: { aL: -1.6, aR: 2.4, mouth: 'A' }, seh: { ...NADA, look: [.7, 0] }, briz: { look: [.8, 0], ...FIESTA } }, fx: 'toque' }], [.45, { act: { seh: { ...NADA, x: 14, vel: 2.6, flip: false }, briz: { ...NADA, x: 14, vel: 5.2, cap: 56 } } }], [.8, { act: { ramirez: { lid: 1, mouth: 'E' } } }]],
     al(f, { t }) { const r = f.est.ramirez; r.o.head = S(twos(t) * 9) * .1; r.o.look = [.7, 0]; } },
   // la paloma se cansa y los suelta
