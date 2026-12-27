@@ -28,7 +28,7 @@ Se cambia en cualquier momento en 01, 03, 04, 05, 06, 08, 09, 10, 12, 14, 15 y 1
 
 | | Seh | Briz |
 |---|---|---|
-| A, en ritmo | jab, cruzado, patada y gancho que levanta | revés, patadón y molinete para los dos lados |
+| A, en ritmo | jab, cruzado, patada y gancho que levanta | revés, patadón, codazo giratorio y molinete para los dos lados |
 | B | bola grande de humo que va lejos | nube que queda, lastima en cada pulso y frena |
 | A + B (en el celu, el botón amarillo), con 40 de humo | **BAJÓN:** le da una seca en el aire, cae en el pulso y larga todo el humo: tumba a los de alrededor y queda una nube que lastima | **ARREBATO:** cuatro bocanadas en la cara, de un enemigo a otro; la última es una humareda para todos los de adelante |
 | A + B, con 100 de humo | DOBLE SEDA | DOBLE SEDA |
@@ -40,10 +40,11 @@ En 09, 10 y 14 no hay pelea: cambia quién va adelante. En 02, 07, 11, 13, 16, 1
 
 ## Pelear en ritmo
 
-Vale para 01, 03, 04, 06, 08, 12, 15 y 17. Los puntos arriba de la cabeza son el combo: el que sigue late con el tema y se pone verde cuando hay que pegar.
+Vale para 01, 03, 04, 06, 08, 12, 15 y 17. Los puntos arriba de la cabeza son el combo: el que sigue cuenta 1 2 3 YA (una semicorchea cada uno): el YA, en verde, cae en el pulso. El 2 cae en la corchea y lleva borde verde: ahí también vale.
 
 - **En ritmo** el golpe es más fuerte y encadena con el siguiente, hasta el remate.
-- **Fuera de ritmo** pega igual, pero flojo, y el combo vuelve a empezar. Apretar sin parar tampoco encadena.
+- **En negras o en corcheas:** los cuatro golpes se pueden hacer en cuatro negras, en cuatro corcheas o mezclando. Pegados hacen el 75 % del daño (`LIVIANO`), salvo el remate.
+- **Fuera de ritmo** pega igual, pero flojo, y el combo vuelve a empezar. Apretar sin parar tampoco encadena: después de errar hace falta un respiro (`RESPIRO`).
 - Los golpes, el especial y sus números están en `src/nucleo/golpes.js`; las poses, en `src/motor/combate.js`.
 
 El 01 (`src/nucleo/suelta.js`) suma ovejas y lobos con reglas propias:
@@ -63,10 +64,10 @@ El 01 (`src/nucleo/suelta.js`) suma ovejas y lobos con reglas propias:
 
 
 - **Botón con aro:** el aro, del color del botón, se cierra y llega al blanco justo cuando hay que tocar. Ahí se pone verde y el botón crece. Si se pone rojo, ya te pasaste. La nota que sigue se ve entera; las otras, tenues.
-- **Puntos arriba de la cabeza (peleas):** el que late es el próximo golpe. Verde: pegá.
+- **Puntos arriba de la cabeza (peleas):** el grande cuenta 1 2 3 YA hasta el próximo golpe. YA en verde: pegá. Borde verde: vale la corchea.
 - **Aro del piso (solo 05 y 14):** es el pulso. Tocá cuando el de afuera llega al de adentro y se pone verde.
 - **Aro rojo que se cierra:** no se toca, se esquiva.
-- **Márgenes:** PERFECTO hasta 65 ms para cada lado. BIEN hasta 150 ms en las notas y 130 ms al pegar libre. El modo tranqui los agranda un 40 % (35 % en el 17).
+- **Márgenes:** PERFECTO hasta 65 ms para cada lado. BIEN hasta 150 ms en las notas y 130 ms al pegar libre (80 ms en la corchea). El modo tranqui los agranda un 40 % (35 % en el 17).
 - **Apretar temprano** (hasta 100 ms antes del margen) corta la racha pero no quema la nota. La segunda vez en la misma nota, sí.
 - **Si todo sale antes o tarde:** Opciones, "Calibrar tocando". Conviene repetirlo al cambiar de auriculares.
 
@@ -77,6 +78,7 @@ Los márgenes están en `src/nucleo/ritmo.js` (`VENTANA`), el juicio de las nota
 | Qué | Archivo |
 |---|---|
 | **Diálogos** | `DIALOGOS.txt` (las instrucciones están arriba; manda sobre los textos de `guion.js`) |
+| Frases de la letra en pantalla y su segundo exacto | `data/niveles/frases.json` (`n` = nombre de la parte en `SEC`, `t` = segundo de cada palabra); lo muestra `src/nucleo/frases.js` |
 | Lo que revolea Ramírez y los escudos del 04 | `src/niveles/n04/reglas.js` (`BIEN`, `MAL`, `ESCUDO` y `escudos` en `SEC`) |
 | Movimientos y escenas entre temas | `src/cine/guion.js` |
 | Escena final de cada nivel | `src/cine/finales.js` (el formato está explicado en `src/motor/final.js`) |

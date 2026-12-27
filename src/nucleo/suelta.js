@@ -12,10 +12,10 @@ export class PeleaSuelta extends Pelea {
   get abre() { return .42 * this.holgura; }
   abierto(e) { return !!e.atk && e.atk.t - this.t < this.abre; }
   fuerza(q) { return q == 'perfecto' ? 1.5 : q ? 1.25 : 1; }
-  acierto(q, extra) { if (this.enB && !this.blanco()) return; super.acierto(q, extra); }
+  acierto(q, extra, k) { if (this.enB && !this.blanco()) return; super.acierto(q, extra, k); }
   soplar(t) { this.enB = 1; try { super.soplar(t); } finally { this.enB = 0; } }
   pulsar(b, t = this.t) {
-    if (this.tose && !(this.junto(b, t) && this.humo >= COSTO)) { this.ult[b] = t; return; } const { j, pulmon: p } = this, g = j.golpe, o = j.bola; super.pulsar(b, t); if (j.esp || j.golpe === g && j.bola === o) return;
+    if (this.tose && !(this.junto(b, t) && this.humo >= COSTO)) { this.ult[b] = t; this.j[b == 'A' ? 'toque' : 'toqueB'] = this.t; /* machacar mientras tose tambien es machacar */ return; } const { j, pulmon: p } = this, g = j.golpe, o = j.bola; super.pulsar(b, t); if (j.esp || j.golpe === g && j.bola === o) return;
     if (b == 'A' && j.g.q) return; p.uso = this.t; p.aire -= AIRE[b][this.quien]; if (p.aire <= 0) { p.aire = 0; p.tos = this.t + AIRE.tos; j.combo = 0; this.racha = 0; this.emitir('tos', { x: j.x, y: j.y }); }
   }
   mover(dt, mov) { for (const p of this.pulmones) if (this.t > p.uso + AIRE.espera) p.aire = Math.min(1, p.aire + AIRE.vuelve * dt); super.mover(dt, mov); }

@@ -1,5 +1,5 @@
 // Base de todos los niveles: reloj musical, vida, humo, puntos, secciones (checkpoints) y cola de eventos. Sin graficos ni audio.
-import { Grilla, juzgar, VENTANA } from './ritmo.js'; import { deADos, juntar } from './dos.js';
+import { Grilla, juzgarLibre } from './ritmo.js'; import { deADos, juntar } from './dos.js';
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const azar = (n) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
 /** secciones: [{c, nombre, ...datos del nivel}]; g: {bpm, t0, dur} */
@@ -14,9 +14,10 @@ export class Juego {
   get cambiable() { return false; }
   cambiar() { if (!this.cambiable || this.fin || this.enSuper || this.t < this.cambioT + this.g.p * .5) return false; this.cambioT = this.t; if (this.coop) { this.quienes.reverse(); this.quien = this.quienes[this.turno]; } else { this.quien ^= 1; this.alRelevo?.(); } this.emitir('cambio', { quien: this.quien }); return true; }
   emitir(tipo, d = {}) { this.ev.push({ tipo, t: this.t, pj: this.turno, ...d }); }
-  /** pulso entero = perfecto o bien; medio pulso solo si es exacto. desvio: cuanto antes o despues fue, para mostrarlo */
-  juicio(t) { const err = this.g.error(t), q = juzgar(err, this.holgura, VENTANA.libre), medio = !q && Math.abs(this.g.error(t, 2)) <= VENTANA.perfecto * .8 * this.holgura; this.desvio = medio ? null : { err, q, t: this.t, pj: this.turno }; return medio ? 'bien' : q; }
-  acierto(q, extra = 1) { this.cuenta[q]++; this.racha++; this.mejorRacha = Math.max(this.mejorRacha, this.racha); this.puntos += Math.round((q == 'perfecto' ? 300 : 100) * extra * (1 + Math.min(this.racha, 40) / 20)); this.humo = Math.min(100, this.humo + (q == 'perfecto' ? 4 : 1.5)); this.vida = Math.min(100, this.vida + (q == 'perfecto' ? .8 : .3)); }
+  /** en el pulso o en la corchea del medio (ver juzgarLibre). desvio: cuanto antes o despues fue, para mostrarlo */
+  juicio(t) { const { q, err, mitad } = juzgarLibre(this.g, t, this.holgura); this.desvio = { err, q, mitad, t: this.t, pj: this.turno }; return q; }
+  /** k: cuanto humo y vida da (los golpes pegados dan menos, porque entran el doble) */
+  acierto(q, extra = 1, k = 1) { this.cuenta[q]++; this.racha++; this.mejorRacha = Math.max(this.mejorRacha, this.racha); this.puntos += Math.round((q == 'perfecto' ? 300 : 100) * extra * (1 + Math.min(this.racha, 40) / 20)); this.humo = Math.min(100, this.humo + (q == 'perfecto' ? 4 : 1.5) * k); this.vida = Math.min(100, this.vida + (q == 'perfecto' ? .8 : .3) * k); }
   danar(n, d = {}) { if (this.t < this.inv || this.enSuper || this.fin) return false; this.inv = this.t + .8; this.cuenta.mal++; this.racha = 0; this.vida -= n * this.dif * (this.coop && this.cuerpos ? .65 : 1); this.emitir('dano', d); if (this.vida <= 0) { this.vida = 0; this.fin = 'apagado'; this.caidas++; this.emitir('apagado'); } return true; }
   avanzar(t, mov = { x: 0, y: 0 }) { while (this.t < t - 1e-9 && !this.fin) this.paso(Math.min(t, this.t + 1 / 90), mov); }
   paso(t, mov) {
